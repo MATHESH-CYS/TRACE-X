@@ -1,0 +1,18 @@
+{
+  "dataset_id": "paysim",
+  "dataset_name": "PaySim Mobile Money Synthetic Dataset",
+  "original_source": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+  "download_date": null,
+  "dataset_version": "PS_20174392719_1491204439457_log",
+  "license_or_usage_terms": "CC BY-SA 4.0 (Kaggle Login & Dataset Terms Required)",
+  "sha256_checksum": null,
+  "original_file_size": null,
+  "selected_subset": "Labeled transaction flows (step, type, amount, orig/dest, isFraud)",
+  "processing_status": "manual_action_required",
+  "preprocessing_version": "1.0.0",
+  "requires_authentication": true,
+  "data_classification": "synthetic_dataset",
+  "raw_relative_path": "datasets/raw/paysim.csv",
+  "sample_relative_path": "datasets/evaluation/samples/paysim_sample.csv",
+  "manual_download_instructions": "Sign in to Kaggle manually, accept dataset terms for ealaxi/paysim1, and place the CSV file at datasets/raw/paysim.csv."
+}

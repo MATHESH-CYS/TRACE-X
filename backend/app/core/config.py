@@ -31,6 +31,15 @@ class Settings(BaseSettings):
     RULE_R004_MIN_BASELINE_COUNT: int = 3
     RULE_R004_AMOUNT_MULTIPLIER: float = 3.0
     RULE_R005_MIN_SOURCE_FILES: int = 2
+    DATASETS_DIR: str = "../datasets"
+    NLP_DEFAULT_MODEL: str = "spacy_en_core_web_sm"
+    NLP_ENABLED_MODELS: list[str] = [
+        "spacy_en_core_web_sm",
+        "spacy_en_core_web_trf",
+        "hf_dslim_bert_base_ner",
+    ]
+    ISOLATION_FOREST_CONTAMINATION: float = 0.2
+    ISOLATION_FOREST_RANDOM_STATE: int = 42
 
     model_config = SettingsConfigDict(
         env_file=".env",

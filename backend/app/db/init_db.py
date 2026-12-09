@@ -19,6 +19,12 @@ from app.models.correlation import (  # noqa: F401
 )
 from app.models.evidence import EvidenceItem  # noqa: F401
 from app.models.report import ReportRecord  # noqa: F401
+from app.models.research import (  # noqa: F401
+    AnomalyExperimentRun,
+    DatasetManifestRecord,
+    NlpBenchmarkRun,
+    ResearchNormalizedRecord,
+)
 from app.models.timeline_findings import (  # noqa: F401
     DetectionRule,
     Finding,
@@ -31,8 +37,15 @@ def init_db() -> None:
     Base.metadata.create_all(bind=engine)
 
     settings = get_settings()
+    backend_root = Path(__file__).resolve().parents[2]
+
     storage_path = Path(settings.STORAGE_DIR)
     if not storage_path.is_absolute():
-        backend_root = Path(__file__).resolve().parents[2]
         storage_path = (backend_root / storage_path).resolve()
     storage_path.mkdir(parents=True, exist_ok=True)
+
+    datasets_path = Path(settings.DATASETS_DIR)
+    if not datasets_path.is_absolute():
+        datasets_path = (backend_root / datasets_path).resolve()
+    for sub in ("raw", "processed", "manifests", "evaluation"):
+        (datasets_path / sub).mkdir(parents=True, exist_ok=True)

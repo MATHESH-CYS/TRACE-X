@@ -7,6 +7,7 @@ from app.api.routers import (
     evidence,
     graph_reports,
     health,
+    research,
     timeline_findings,
 )
 
@@ -18,3 +19,4 @@ api_router.include_router(analysis.router)
 api_router.include_router(correlations.router)
 api_router.include_router(timeline_findings.router)
 api_router.include_router(graph_reports.router)
+api_router.include_router(research.router)

@@ -1,0 +1,18 @@
+{
+  "dataset_id": "enron_emails",
+  "dataset_name": "Enron Email Dataset",
+  "original_source": "https://www.cs.cmu.edu/~enron/",
+  "download_date": null,
+  "dataset_version": "May 2015 CMU Release",
+  "license_or_usage_terms": "Public Domain (FERC release) / Research Only",
+  "sha256_checksum": null,
+  "original_file_size": null,
+  "selected_subset": "Structured email header/body subset with sender-recipient edges",
+  "processing_status": "not_downloaded",
+  "preprocessing_version": "1.0.0",
+  "requires_authentication": false,
+  "data_classification": "research_dataset",
+  "raw_relative_path": "datasets/raw/enron_emails.json",
+  "sample_relative_path": "datasets/evaluation/samples/enron_sample.json",
+  "manual_download_instructions": "Download CMU Enron archive from https://www.cs.cmu.edu/~enron/ or place extracted JSON email subset at datasets/raw/enron_emails.json."
+}

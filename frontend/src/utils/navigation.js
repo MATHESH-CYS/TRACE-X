@@ -2,6 +2,7 @@ import {
   Activity,
   AlertTriangle,
   Clock,
+  Database,
   FileBarChart2,
   FolderKanban,
   GitBranch,
@@ -79,6 +80,11 @@ export const NAV_GROUPS = [
     label: "Platform",
     items: [
       {
+        label: "Datasets & Evaluation",
+        to: "/research",
+        icon: Database,
+      },
+      {
         label: "Settings / About",
         to: "/settings",
         icon: Settings,
@@ -98,6 +104,7 @@ export const ROUTE_META = {
   "/findings": { title: "Suspicious Findings", section: "Forensic Workspace" },
   "/graph": { title: "Relationship Graph", section: "Forensic Workspace" },
   "/reports": { title: "Forensic Reports", section: "Forensic Workspace" },
+  "/research": { title: "Datasets & Model Evaluation", section: "Platform" },
   "/settings": { title: "Settings & System Info", section: "Platform" },
 };
 

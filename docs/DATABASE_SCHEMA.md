@@ -84,3 +84,19 @@ Rule-triggered findings (`id`, `case_id`, `analysis_run_id`, `rule_id`, `dedup_k
 
 ### `reports`
 Stores metadata and provenance of generated ReportLab PDF investigation reports (`id`, `case_id`, `analysis_run_id`, `title`, `report_version`, `filename`, `storage_path`, `file_size`, `sha256_hash`, `analyst_notes`, `generated_at`). Physical PDFs are stored under `storage/reports/{case_id}/` outside `frontend/public/`.
+
+## 8. Isolated Research & Benchmarking Tables (Milestone 8.1)
+
+Research tables have **zero foreign keys** into `cases`, `evidence_items`, `entities`, or `findings`, enforcing strict separation between public/synthetic datasets and operational investigations.
+
+### `research_dataset_manifests`
+Catalog and provenance metadata synced from `datasets/manifests/*.json` (`dataset_id`, `dataset_name`, `original_source`, `download_date`, `dataset_version`, `license_or_usage_terms`, `sha256_checksum`, `original_file_size`, `selected_subset`, `processing_status`, `preprocessing_version`, `requires_authentication`, `data_classification`, `manual_download_instructions`, `last_record_count`, `last_processed_at`, `updated_at`).
+
+### `research_normalized_records`
+Normalized records parsed by dataset-specific processors (`id`, `dataset_id`, `data_origin` (`research_dataset` | `synthetic_dataset`), `source_record_ref`, `record_type`, `observed_timestamp`, `original_timestamp`, `timezone_info`, `timestamp_quality`, `fields_json`, `extracted_indicators_json`, `preprocessing_version`, `created_at`), deduplicated via `UNIQUE(dataset_id, source_record_ref, preprocessing_version)`.
+
+### `research_nlp_benchmarks`
+Recorded NER / indicator evaluation runs (`id`, `model_id`, `model_name`, `model_version`, `model_config_json`, `availability_status`, `processing_time_ms`, `supported_entity_types_json`, `confidence_notes`, `is_deterministic`, `is_experimental_ai`, `sample_count`, `malformed_outputs_rejected`, `overall_metrics_json`, `per_entity_metrics_json`, `error_message`, `created_at`). Missing NLP packages record `availability_status="unavailable"` with `null` metrics (never fabricated).
+
+### `research_anomaly_experiments`
+Experimental Isolation Forest benchmark runs (`id`, `experiment_type`, `data_origin`, `model_name`, `model_version`, `feature_names_json`, `preprocessing_notes`, `missing_value_strategy`, `baseline_assumptions`, `sample_count`, `anomaly_count`, `contamination`, `processing_time_ms`, `evaluation_metrics_json`, `scored_samples_json`, `is_research_only`, `disclaimer`, `created_at`).

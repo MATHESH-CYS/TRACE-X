@@ -1,0 +1,18 @@
+[
+  {
+    "message_id": "<1001.sample@enron.example.test>",
+    "from": "kenneth.lay@enron.example.test",
+    "to": ["jeff.skilling@enron.example.test", "sally.beck@enron.example.test"],
+    "subject": "Quarterly Risk Committee Review",
+    "date": "Mon, 14 May 2001 16:39:00 -0700 (PDT)",
+    "body": "Please coordinate with Houston Risk Operations before Friday regarding ledger TXN-ENRON-8812 and review portal https://intranet.enron.example.test/audit."
+  },
+  {
+    "message_id": "<1002.sample@enron.example.test>",
+    "from": "sally.beck@enron.example.test",
+    "to": ["kenneth.lay@enron.example.test"],
+    "subject": "Re: Quarterly Risk Committee Review",
+    "date": "Tue, 15 May 2001 09:12:00 -0500",
+    "body": "Confirmed. Our compliance team has logged reference TXN-ENRON-8812 and assigned Alice Mercer (+1-713-555-0192)."
+  }
+]

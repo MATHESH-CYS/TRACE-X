@@ -1,0 +1,18 @@
+{
+  "dataset_id": "phishing_corpus",
+  "dataset_name": "Documented Phishing Email Corpus",
+  "original_source": "https://monkey.org/~jose/phishing/ (Nazario Phishing Corpus — Research Terms)",
+  "download_date": null,
+  "dataset_version": "documented-phishing-v1",
+  "license_or_usage_terms": "Security Research Use Only; never execute payloads or dereference extracted URLs",
+  "sha256_checksum": null,
+  "original_file_size": null,
+  "selected_subset": "Message headers, defanged/passive URLs, and indicator metadata",
+  "processing_status": "manual_action_required",
+  "preprocessing_version": "1.0.0",
+  "requires_authentication": true,
+  "data_classification": "research_dataset",
+  "raw_relative_path": "datasets/raw/phishing.json",
+  "sample_relative_path": "datasets/evaluation/samples/phishing_sample.json",
+  "manual_download_instructions": "Obtain documented phishing corpus under research access terms and convert headers/body/URLs into JSON at datasets/raw/phishing.json. Do NOT execute or click URLs."
+}

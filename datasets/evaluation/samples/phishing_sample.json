@@ -1,0 +1,18 @@
+[
+  {
+    "message_id": "phish-sample-001",
+    "from": "security-alert@paypa1-verify.example.test",
+    "to": ["victim@corp.example.test"],
+    "subject": "URGENT: Verify your account immediately or access will be suspended",
+    "date": "2026-12-08T14:22:10Z",
+    "body": "Dear Customer, click https://paypa1-verify.example.test/login?ref=TXN-PHISH-991 to reset your credentials within 24 hours. Support desk: +1-800-555-0144."
+  },
+  {
+    "message_id": "phish-sample-002",
+    "from": "it-helpdesk@corp-sso.example.test",
+    "to": ["finance@corp.example.test"],
+    "subject": "Action Required: Password Expiration Notice",
+    "date": "2026-12-08T15:05:00Z",
+    "body": "Authenticate at http://198.51.100.77:8080/sso/renew before 17:00 UTC."
+  }
+]

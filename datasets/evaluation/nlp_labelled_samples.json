@@ -1,0 +1,42 @@
+{
+  "dataset_name": "CyberTrace AI Manually Labelled NLP & Indicator Benchmark v1.0",
+  "data_origin": "synthetic_dataset",
+  "notes": "Hand-crafted synthetic ground-truth benchmark covering all 8 required evaluation classes (PERSON, ORGANIZATION, LOCATION, EMAIL, IP, URL, PHONE, TRANSACTION_ID).",
+  "samples": [
+    {
+      "doc_id": "eval_doc_01",
+      "text": "Investigator Alice Mercer at Northbridge Financial Labs in Austin flagged outbound transfer TXN-2026-99102 initiated by bob.vance@northbridge.example.test from host 203.0.113.45 to https://portal.northbridge.example.test/wire.",
+      "ground_truth": [
+        {"entity_type": "PERSON", "text": "Alice Mercer", "normalized_value": "alice mercer"},
+        {"entity_type": "ORGANIZATION", "text": "Northbridge Financial Labs", "normalized_value": "northbridge financial labs"},
+        {"entity_type": "LOCATION", "text": "Austin", "normalized_value": "austin"},
+        {"entity_type": "TRANSACTION_ID", "text": "TXN-2026-99102", "normalized_value": "TXN-2026-99102"},
+        {"entity_type": "EMAIL", "text": "bob.vance@northbridge.example.test", "normalized_value": "bob.vance@northbridge.example.test"},
+        {"entity_type": "IP", "text": "203.0.113.45", "normalized_value": "203.0.113.45"},
+        {"entity_type": "URL", "text": "https://portal.northbridge.example.test/wire", "normalized_value": "https://portal.northbridge.example.test/wire"}
+      ]
+    },
+    {
+      "doc_id": "eval_doc_02",
+      "text": "Marcus Holloway reported from Seattle that Acme Cyber Defense received phishing mail from alert@acme-sec.example.test with callback +1-415-555-0182 and reference PAY-882104.",
+      "ground_truth": [
+        {"entity_type": "PERSON", "text": "Marcus Holloway", "normalized_value": "marcus holloway"},
+        {"entity_type": "LOCATION", "text": "Seattle", "normalized_value": "seattle"},
+        {"entity_type": "ORGANIZATION", "text": "Acme Cyber Defense", "normalized_value": "acme cyber defense"},
+        {"entity_type": "EMAIL", "text": "alert@acme-sec.example.test", "normalized_value": "alert@acme-sec.example.test"},
+        {"entity_type": "PHONE", "text": "+1-415-555-0182", "normalized_value": "+14155550182"},
+        {"entity_type": "TRANSACTION_ID", "text": "PAY-882104", "normalized_value": "PAY-882104"}
+      ]
+    },
+    {
+      "doc_id": "eval_doc_03",
+      "text": "False-positive guard sample: software release v2.4.18.9 deployed on 2026-12-09 with invalid address 999.888.777.666 and contact Priya Nair at Horizon Telecom in Chennai via +91-44-55501234.",
+      "ground_truth": [
+        {"entity_type": "PERSON", "text": "Priya Nair", "normalized_value": "priya nair"},
+        {"entity_type": "ORGANIZATION", "text": "Horizon Telecom", "normalized_value": "horizon telecom"},
+        {"entity_type": "LOCATION", "text": "Chennai", "normalized_value": "chennai"},
+        {"entity_type": "PHONE", "text": "+91-44-55501234", "normalized_value": "+914455501234"}
+      ]
+    }
+  ]
+}

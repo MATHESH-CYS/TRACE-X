@@ -1,0 +1,36 @@
+{
+  "dataset_name": "CyberTrace AI Synthetic Isolation Forest Benchmark v1.0",
+  "data_origin": "synthetic_dataset",
+  "disclaimer": "Controlled synthetic benchmark for verifying Isolation Forest feature preprocessing, missing-value imputation, and anomaly scoring. Scores do NOT represent real-world fraud or guilt probabilities.",
+  "paysim_transactions": [
+    {"id": "tx-n01", "transaction_amount": 45.0, "transaction_frequency": 1, "orig_balance_delta": -45.0, "dest_balance_delta": 45.0, "label": 0},
+    {"id": "tx-n02", "transaction_amount": 120.5, "transaction_frequency": 2, "orig_balance_delta": -120.5, "dest_balance_delta": 120.5, "label": 0},
+    {"id": "tx-n03", "transaction_amount": 89.0, "transaction_frequency": 1, "orig_balance_delta": -89.0, "dest_balance_delta": 89.0, "label": 0},
+    {"id": "tx-n04", "transaction_amount": 210.0, "transaction_frequency": 2, "orig_balance_delta": -210.0, "dest_balance_delta": 210.0, "label": 0},
+    {"id": "tx-n05", "transaction_amount": 64.2, "transaction_frequency": 1, "orig_balance_delta": -64.2, "dest_balance_delta": 64.2, "label": 0},
+    {"id": "tx-n06", "transaction_amount": 155.0, "transaction_frequency": 2, "orig_balance_delta": -155.0, "dest_balance_delta": 155.0, "label": 0},
+    {"id": "tx-n07", "transaction_amount": 95.0, "transaction_frequency": 1, "orig_balance_delta": -95.0, "dest_balance_delta": 95.0, "label": 0},
+    {"id": "tx-n08", "transaction_amount": 132.0, "transaction_frequency": 2, "orig_balance_delta": -132.0, "dest_balance_delta": 132.0, "label": 0},
+    {"id": "tx-n09", "transaction_amount": 78.4, "transaction_frequency": 1, "orig_balance_delta": -78.4, "dest_balance_delta": 78.4, "label": 0},
+    {"id": "tx-n10", "transaction_amount": 110.0, "transaction_frequency": 1, "orig_balance_delta": -110.0, "dest_balance_delta": 110.0, "label": 0},
+    {"id": "tx-n11", "transaction_amount": null, "transaction_frequency": 1, "orig_balance_delta": -100.0, "dest_balance_delta": 100.0, "label": 0},
+    {"id": "tx-a01", "transaction_amount": 285000.0, "transaction_frequency": 18, "orig_balance_delta": -285000.0, "dest_balance_delta": 0.0, "label": 1},
+    {"id": "tx-a02", "transaction_amount": 412000.0, "transaction_frequency": 24, "orig_balance_delta": -412000.0, "dest_balance_delta": 0.0, "label": 1},
+    {"id": "tx-a03", "transaction_amount": 195000.0, "transaction_frequency": 15, "orig_balance_delta": -195000.0, "dest_balance_delta": 0.0, "label": 1}
+  ],
+  "openssh_logins": [
+    {"id": "ssh-n01", "login_failure_frequency": 0, "unique_ip_count": 1, "account_activity_frequency": 4, "avg_activity_interval_sec": 3600.0, "label": 0},
+    {"id": "ssh-n02", "login_failure_frequency": 1, "unique_ip_count": 1, "account_activity_frequency": 5, "avg_activity_interval_sec": 2900.0, "label": 0},
+    {"id": "ssh-n03", "login_failure_frequency": 0, "unique_ip_count": 1, "account_activity_frequency": 3, "avg_activity_interval_sec": 4100.0, "label": 0},
+    {"id": "ssh-n04", "login_failure_frequency": 0, "unique_ip_count": 2, "account_activity_frequency": 6, "avg_activity_interval_sec": 2400.0, "label": 0},
+    {"id": "ssh-n05", "login_failure_frequency": 1, "unique_ip_count": 1, "account_activity_frequency": 4, "avg_activity_interval_sec": 3100.0, "label": 0},
+    {"id": "ssh-n06", "login_failure_frequency": 0, "unique_ip_count": 1, "account_activity_frequency": 5, "avg_activity_interval_sec": 2700.0, "label": 0},
+    {"id": "ssh-n07", "login_failure_frequency": 0, "unique_ip_count": 1, "account_activity_frequency": 3, "avg_activity_interval_sec": 3900.0, "label": 0},
+    {"id": "ssh-n08", "login_failure_frequency": 1, "unique_ip_count": 2, "account_activity_frequency": 7, "avg_activity_interval_sec": 1800.0, "label": 0},
+    {"id": "ssh-n09", "login_failure_frequency": 0, "unique_ip_count": 1, "account_activity_frequency": 4, "avg_activity_interval_sec": 3400.0, "label": 0},
+    {"id": "ssh-n10", "login_failure_frequency": 0, "unique_ip_count": 1, "account_activity_frequency": null, "avg_activity_interval_sec": 3200.0, "label": 0},
+    {"id": "ssh-a01", "login_failure_frequency": 48, "unique_ip_count": 14, "account_activity_frequency": 65, "avg_activity_interval_sec": 4.2, "label": 1},
+    {"id": "ssh-a02", "login_failure_frequency": 62, "unique_ip_count": 19, "account_activity_frequency": 82, "avg_activity_interval_sec": 2.8, "label": 1},
+    {"id": "ssh-a03", "login_failure_frequency": 37, "unique_ip_count": 11, "account_activity_frequency": 51, "avg_activity_interval_sec": 5.5, "label": 1}
+  ]
+}

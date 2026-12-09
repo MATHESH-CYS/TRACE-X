@@ -76,3 +76,14 @@ Located in `frontend/src/`:
 1. **Security & Sanitization**: Verifies malicious HTML/XSS payloads (`<script>`, `onerror`, `&`), untrusted internal/external URLs (`169.254.169.254`) remain passive, error responses never leak tracebacks/paths/secrets, and cross-case access returns empty sets or `404`.
 2. **17-Step Complete User Journey**: Exercises health check, case creation, multi-file upload, integrity verification, analysis run, entity/occurrence inspection, correlation, timeline, findings, NetworkX graph, and ReportLab PDF download & verification end-to-end.
 3. **Controlled Performance Benchmarks**: Recorded real timings and known issues in `docs/QA_FINAL_REPORT.md`.
+
+## 9. Milestone 8.1 Test Scope (Public Datasets, NLP Evaluation & Isolation Forest)
+
+### Backend (`pytest` in `backend/tests/test_research_milestone81.py`)
+1. **Dataset Catalog & All Six Processors**: Verifies manifest sync (`loghub_openssh`, `cert_insider_r42`, `enron_emails`, `paysim`, `cic_ids2017`, `phishing_corpus`), processing of representative samples, `source_record_ref` preservation, passive indicator extraction, syslog/RFC-2822 timestamp parsing, invalid/corrupt record counting, and re-run deduplication.
+2. **Gated Raw Datasets & Isolation**: Confirms missing raw files return `422` with `manual_download_instructions` without auto-downloading, and confirms processed dataset records never populate `cases` or `entities`.
+3. **NLP Registry, Unavailability & Malformed Output Guard**: Verifies honest `unavailable` status when `spacy` / `transformers` are not installed, real Precision/Recall/F1 metrics on `deterministic_baseline` (`7` TP, `0` FP on indicator subset; incomplete recall across `PERSON`/`ORGANIZATION`/`LOCATION`), and rejection of malformed external model outputs (`malformed_outputs_rejected`).
+4. **Isolation Forest Anomaly Experiments**: Verifies median imputation (`missing_values_imputed=1`), z-score normalization, labelled synthetic metrics on `paysim_transactions` and `openssh_logins`, `is_research_only=true`, and non-probability disclaimer.
+
+### Frontend (`vitest` in `frontend/src/services/researchService.test.js`)
+1. Verifies `/research/datasets`, `/research/datasets/{id}/process`, `/research/models`, `/research/evaluate-nlp`, and `/research/experiments/isolation-forest` requests use the centralized Axios client cleanly.

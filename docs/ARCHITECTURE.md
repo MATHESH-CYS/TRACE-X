@@ -114,6 +114,30 @@ CyberTrace-AI/
         └──▶ [Traceable ReportLab PDF Reporting (report_service.py -> storage/reports/)]
 ```
 
-## 6. Schema Initialization Strategy
+## 6. Milestone 8.1 Research Dataset, NLP & Anomaly Benchmarking Subsystem
 
-In Milestone 1, `Base.metadata.create_all(bind=engine)` is invoked safely on application startup via `init_db()` so SQLite tables are created without dropping or overwriting existing records. Alembic migrations can be layered onto `backend/app/db/` in Milestone 2 when multi-table schema evolution begins.
+```text
+[datasets/manifests/*.json + datasets/{raw,evaluation/samples}/]  (Isolated from storage/)
+        │
+        ▼
+[DatasetProcessorRegistry (backend/app/datasets/registry.py)]
+        │  OpenSSHProcessor | EnronEmailProcessor | CertInsiderProcessor |
+        │  PaySimProcessor | CicIds2017Processor (optional) | PhishingEmailProcessor
+        ▼
+[Research Storage (research_dataset_manifests + research_normalized_records)]
+        │  Strictly separated from operational cases/evidence_items
+        │
+        ├──▶ [NLP Model Registry & Benchmark (nlp_evaluation_service.py)]
+        │       spacy en_core_web_sm (default), en_core_web_trf, hf dslim/bert-base-NER
+        │       vs. deterministic_baseline on datasets/evaluation/nlp_labelled_samples.json
+        │       -> Precision / Recall / F1 (research_nlp_benchmarks)
+        │
+        └──▶ [Isolation Forest Experiments (anomaly_experiment_service.py)]
+                Median imputation + z-score standardization -> sklearn or pure-Python IF
+                -> research-only metrics & explicit non-probability disclaimer
+                (research_anomaly_experiments)
+```
+
+## 7. Schema Initialization Strategy
+
+In Milestones 1–8.1, `Base.metadata.create_all(bind=engine)` is invoked non-destructively on startup via `init_db()`, creating operational investigation tables (`cases` through `reports`) as well as isolated research tables (`research_dataset_manifests`, `research_normalized_records`, `research_nlp_benchmarks`, `research_anomaly_experiments`) and ensuring both `storage/` and `datasets/` directories exist.

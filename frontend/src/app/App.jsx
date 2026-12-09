@@ -3,6 +3,7 @@ import { AppLayout } from "../layouts/AppLayout";
 import { CaseDetailsPage } from "../pages/CaseDetailsPage";
 import { CreateInvestigationPage } from "../pages/CreateInvestigationPage";
 import { DashboardPage } from "../pages/DashboardPage";
+import { DatasetEvaluationPage } from "../pages/DatasetEvaluationPage";
 import { EntityExplorerPage } from "../pages/EntityExplorerPage";
 import { EventTimelinePage } from "../pages/EventTimelinePage";
 import { EvidenceCorrelationsPage } from "../pages/EvidenceCorrelationsPage";
@@ -33,6 +34,7 @@ export function App() {
               <Route path="/findings" element={<SuspiciousFindingsPage />} />
               <Route path="/graph" element={<RelationshipGraphPage />} />
               <Route path="/reports" element={<ReportsPage />} />
+              <Route path="/research" element={<DatasetEvaluationPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>

@@ -1,0 +1,5 @@
+Dec 10 06:55:46 LabSSH sshd[24200]: Failed password for invalid user admin from 203.0.113.45 port 52412 ssh2
+Dec 10 06:56:02 LabSSH sshd[24202]: Failed password for root from 203.0.113.45 port 52418 ssh2
+Dec 10 07:01:15 LabSSH sshd[24210]: Accepted publickey for jsmith from 198.51.100.14 port 41102 ssh2
+2026-12-09T07:05:10Z LabSSH sshd[24218]: Invalid user testuser from 192.0.2.88 port 39811
+malformed log line without host or ip

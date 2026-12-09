@@ -1,0 +1,18 @@
+{
+  "dataset_id": "loghub_openssh",
+  "dataset_name": "LogHub OpenSSH Authentication Logs",
+  "original_source": "https://github.com/logpai/loghub/tree/master/OpenSSH",
+  "download_date": null,
+  "dataset_version": "OpenSSH_v1",
+  "license_or_usage_terms": "MIT License / LogHub Academic Research Terms",
+  "sha256_checksum": null,
+  "original_file_size": null,
+  "selected_subset": "OpenSSH_2k representative authentication syslog lines",
+  "processing_status": "not_downloaded",
+  "preprocessing_version": "1.0.0",
+  "requires_authentication": false,
+  "data_classification": "research_dataset",
+  "raw_relative_path": "datasets/raw/openssh.log",
+  "sample_relative_path": "datasets/evaluation/samples/openssh_sample.log",
+  "manual_download_instructions": "Download OpenSSH_2k.log from https://github.com/logpai/loghub and place it at datasets/raw/openssh.log."
+}

@@ -1,0 +1,5 @@
+Destination Port,Flow Duration,Total Fwd Packets,Total Backward Packets,Flow Bytes/s,Label
+443,125400,8,6,1420.5,BENIGN
+80,84210,5,4,980.2,BENIGN
+22,9451200,420,12,84512.9,DoS Hulk
+53,18400,2,2,215.0,BENIGN

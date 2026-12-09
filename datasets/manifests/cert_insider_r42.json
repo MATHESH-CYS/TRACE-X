@@ -1,0 +1,18 @@
+{
+  "dataset_id": "cert_insider_r42",
+  "dataset_name": "CERT Insider Threat Dataset r4.2",
+  "original_source": "https://kilthub.cmu.edu/articles/dataset/Insider_Threat_Test_Dataset/12841247",
+  "download_date": null,
+  "dataset_version": "r4.2",
+  "license_or_usage_terms": "CMU Software Engineering Institute Research & Attribution License (CC BY 4.0)",
+  "sha256_checksum": null,
+  "original_file_size": null,
+  "selected_subset": "logon.csv, email.csv, and http.csv activity records",
+  "processing_status": "manual_action_required",
+  "preprocessing_version": "1.0.0",
+  "requires_authentication": true,
+  "data_classification": "research_dataset",
+  "raw_relative_path": "datasets/raw/cert_r42.csv",
+  "sample_relative_path": "datasets/evaluation/samples/cert_sample.csv",
+  "manual_download_instructions": "Manually accept terms at CMU KiltHub, download r4.2 archive, and place sampled CSV records at datasets/raw/cert_r42.csv."
+}

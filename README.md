@@ -193,3 +193,4 @@ npm run build
 5. **Milestone 5 (Complete)**: Event timeline reconstruction (`Event Timeline`), rule-based suspicious-pattern detection `R001`–`R005` (`Suspicious Findings`), and deduplicated 0–100 prioritization scoring.
 6. **Milestone 6 (Complete)**: Interactive NetworkX + React Flow `Relationship Graph` and ReportLab traceable PDF `Reports` with preview and download.
 7. **Milestone 7 (Complete)**: Full-stack QA audit, security & 17-step E2E tests, performance benchmarking, [DEMO_SCENARIO.md](docs/DEMO_SCENARIO.md), and [QA_FINAL_REPORT.md](docs/QA_FINAL_REPORT.md).
+8. **Milestone 8.1 (Complete)**: Isolated public dataset ingestion (`datasets/`), 6 independent format processors (`LogHub OpenSSH`, `CERT r4.2`, `Enron`, `PaySim`, `CIC-IDS2017`, `Phishing`), NLP model registry & Precision/Recall/F1 evaluation, Isolation Forest research experiments, and `Datasets & Evaluation` page (`/research`). See [datasets/README.md](datasets/README.md).

@@ -1,0 +1,18 @@
+{
+  "dataset_id": "cic_ids2017",
+  "dataset_name": "CIC-IDS2017 Network Flow Dataset (Optional)",
+  "original_source": "https://www.unb.ca/cic/datasets/ids-2017.html",
+  "download_date": null,
+  "dataset_version": "MachineLearningCVE-2017",
+  "license_or_usage_terms": "UNB Canadian Institute for Cybersecurity Academic License (Registration Required)",
+  "sha256_checksum": null,
+  "original_file_size": null,
+  "selected_subset": "Optional network flow CSV subset (Destination Port, Flow Duration, Fwd/Bwd Packets, Label)",
+  "processing_status": "manual_action_required",
+  "preprocessing_version": "1.0.0",
+  "requires_authentication": true,
+  "data_classification": "research_dataset",
+  "raw_relative_path": "datasets/raw/cic_ids2017.csv",
+  "sample_relative_path": "datasets/evaluation/samples/cic_ids2017_sample.csv",
+  "manual_download_instructions": "Register at UNB CIC, download MachineLearningCVE CSV subset, inspect headers, and save to datasets/raw/cic_ids2017.csv."
+}

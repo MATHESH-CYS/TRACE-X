@@ -286,3 +286,47 @@ Assembles the full structured investigation report payload directly from SQLite 
 `POST /api/v1/cases/{case_id}/report/generate`
 
 Accepts optional JSON body `{ "analyst_notes": "...", "analysis_run_id": "..." }`, renders a paginated ReportLab PDF saved under `storage/reports/{case_id}/`, records metadata in `reports`, and returns the downloadable PDF (`application/pdf`, `Content-Disposition: attachment; filename="CyberTrace_Report_<case_number>.pdf"`).
+
+## 8. Implemented Endpoints (Milestone 8.1 — Research Datasets, NLP Evaluation & Anomaly Benchmarks)
+
+All Milestone 8.1 endpoints live under `/api/v1/research` and remain strictly isolated from operational case evidence.
+
+### 8.1 List Dataset Manifests
+`GET /api/v1/research/datasets`
+
+Syncs `datasets/manifests/*.json` into `research_dataset_manifests` and returns all 6 supported research datasets with raw/sample file availability, checksums, license terms, and `isolation_notice`.
+
+### 8.2 Process Research or Sample Dataset
+`POST /api/v1/research/datasets/{dataset_id}/process`
+
+Accepts `{ "source_mode": "sample" | "raw", "limit": 1..5000 }`. Computes read-only SHA-256 checksums, runs the independent dataset processor, saves deduplicated normalized records with `data_origin`, and writes a summary under `datasets/processed/`. Returns `422` with `manual_download_instructions` when a raw gated file is not present locally (never auto-downloads restricted corpora).
+
+### 8.3 List Normalized Research Records
+`GET /api/v1/research/datasets/{dataset_id}/records`
+
+Returns paginated isolated records (`?limit=`, `?offset=`) preserving `source_record_ref` and passive extracted indicators.
+
+### 8.4 List Registered NLP & Deterministic Models
+`GET /api/v1/research/models`
+
+Lists configured models (`spacy_en_core_web_sm` default, `spacy_en_core_web_trf`, `hf_dslim_bert_base_ner`, `deterministic_baseline`) with runtime availability status, versions, and confidence non-comparability notes.
+
+### 8.5 Run NLP Entity Evaluation Benchmark
+`POST /api/v1/research/evaluate-nlp`
+
+Accepts `{ "model_id": "...", "include_deterministic": true }`. Evaluates against `datasets/evaluation/nlp_labelled_samples.json`, rejects malformed predictions (`malformed_outputs_rejected`), computes Precision / Recall / F1 for available models, and records `unavailable` status with `null` metrics if weights/packages are absent.
+
+### 8.6 List Recorded NLP Benchmarks
+`GET /api/v1/research/benchmarks`
+
+Returns reverse-chronological NLP benchmark history (`?limit=`).
+
+### 8.7 Run Experimental Isolation Forest Benchmark
+`POST /api/v1/research/experiments/isolation-forest`
+
+Accepts `{ "experiment_type": "paysim_transactions" | "openssh_logins", "contamination": 0.2 }`. Applies median imputation and z-score standardization, runs `sklearn.ensemble.IsolationForest` (or deterministic pure-Python Isolation Forest when scikit-learn is absent), and returns labelled synthetic Precision / Recall / F1 / ROC-AUC with `is_research_only=true` and non-probability disclaimer.
+
+### 8.8 List Recorded Anomaly Experiments
+`GET /api/v1/research/experiments`
+
+Returns reverse-chronological Isolation Forest experiment runs (`?limit=`).

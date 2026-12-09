@@ -1,0 +1,6 @@
+id,date,user,pc,activity,to,cc,url
+{CERT-LOGON-001},01/04/2010 08:15:00,ACM2278,PC-8123,Logon,,,
+{CERT-EMAIL-002},01/04/2010 09:02:14,ACM2278,PC-8123,Email,external.partner@vendor.example.test,,
+{CERT-HTTP-003},01/04/2010 09:18:45,ACM2278,PC-8123,Http,,,http://wikileaks.mirror.example.test/upload
+{CERT-LOGOFF-004},01/04/2010 17:45:00,ACM2278,PC-8123,Logoff,,,
+{CERT-BAD-005},invalid-timestamp,,PC-9999,,,,

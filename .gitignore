@@ -25,6 +25,12 @@ env/
 storage/*
 !storage/.gitkeep
 
+# Research Datasets (exclude downloaded archives & processed dumps)
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+
 # Node / Frontend
 node_modules/
 frontend/dist/
