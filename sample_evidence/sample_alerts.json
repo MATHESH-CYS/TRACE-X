@@ -1,0 +1,18 @@
+{
+  "sensor": "edr-ws-042",
+  "generated_at": "2026-12-09T05:10:00Z",
+  "alerts": [
+    {
+      "id": "ALT-1001",
+      "severity": "high",
+      "indicator": "telemetry-sync.example",
+      "description": "High-entropy DNS TXT query burst"
+    },
+    {
+      "id": "ALT-1002",
+      "severity": "medium",
+      "indicator": "198.51.100.24",
+      "description": "Repeated outbound HTTPS beacon"
+    }
+  ]
+}

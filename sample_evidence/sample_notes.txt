@@ -1,0 +1,4 @@
+CyberTrace AI Sample Triage Notes
+Case: Synthetic Workstation Exfiltration Exercise
+Analyst: A. Mercer
+Summary: Workstation WS-042 generated anomalous outbound DNS TXT queries and SSH login attempts between 04:55 UTC and 05:15 UTC.
