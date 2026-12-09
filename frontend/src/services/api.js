@@ -16,10 +16,10 @@ export function normalizeApiError(error) {
       : "Request validation failed.";
   }
   if (error?.code === "ECONNABORTED") {
-    return "Backend request timed out. Verify the FastAPI server is responsive.";
+    return "Backend request timed out. Verify the CyberTrace backend server is responsive.";
   }
   if (error?.request && !error?.response) {
-    return `Unable to reach backend API at ${API_BASE_URL}. Confirm FastAPI is running.`;
+    return `Unable to reach backend API at ${API_BASE_URL}. Confirm the CyberTrace backend is running.`;
   }
   return error?.message || "An unexpected API error occurred.";
 }
@@ -31,6 +31,18 @@ const api = axios.create({
     "Content-Type": "application/json",
     Accept: "application/json",
   },
+});
+
+api.interceptors.request.use((config) => {
+  try {
+    const token = globalThis?.localStorage?.getItem("cybertrace_token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  } catch {
+    // Ignore storage access errors in non-browser test environments
+  }
+  return config;
 });
 
 api.interceptors.response.use(

@@ -42,3 +42,7 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Rust Build Artifacts
+target/
+backend/target/

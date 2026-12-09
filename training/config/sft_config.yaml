@@ -1,0 +1,25 @@
+model:
+  cpt_checkpoint_path: "/kaggle/working/checkpoints/gemma4_12b_cpt/best"
+  base_checkpoint: "google/gemma-4-12B"
+  torch_dtype: "bfloat16"
+  load_in_4bit: true
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+
+training:
+  output_dir: "/kaggle/working/checkpoints/gemma4_12b_sft"
+  max_seq_length: 2048
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 1.0e-5
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.05
+  num_train_epochs: 2
+  gradient_checkpointing: true
+  save_steps: 100
+  eval_steps: 100
+  logging_steps: 10
+  seed: 42

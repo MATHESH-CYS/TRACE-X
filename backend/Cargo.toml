@@ -1,0 +1,45 @@
+[package]
+name = "cybertrace-backend"
+version = "0.1.0"
+edition = "2021"
+description = "CyberTrace AI — Digital Forensics Investigation Platform Rust Backend"
+
+[lib]
+name = "cybertrace_backend"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cybertrace-backend"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.7", features = ["multipart"] }
+tokio = { version = "1", features = ["full"] }
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "uuid", "chrono", "migrate"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["cors", "trace", "limit"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+sha2 = "0.10"
+hex = "0.4"
+argon2 = "0.5"
+jsonwebtoken = "9"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+dotenvy = "0.15"
+regex = "1"
+csv = "1"
+url = "2"
+calamine = "0.40"
+mail-parser = "0.9"
+lopdf = "0.34"
+printpdf = "0.7"
+
+[dev-dependencies]
+http-body-util = "0.1"
+hyper = "1"
+tempfile = "3"
