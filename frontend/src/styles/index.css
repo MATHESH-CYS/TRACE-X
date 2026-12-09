@@ -2,11 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+  --ct-bg: #171720;
+  --ct-sidebar: #1d1d29;
+  --ct-header: #191923;
+  --ct-card: #22222f;
+  --ct-elevated: #282835;
+  --ct-border: #343443;
+  --ct-accent: #f59e42;
+  --ct-teal: #00d6c9;
+  --ct-blue: #7c9cff;
+  --ct-text-primary: #f4f4f7;
+  --ct-text-secondary: #a2a2b3;
+  --ct-text-muted: #747486;
+  --ct-critical: #ef4444;
+  --ct-high: #f97316;
+  --ct-medium: #fbbf24;
+  --ct-success: #22c55e;
+  --ct-info: #60a5fa;
+}
+
 @layer base {
   html,
   body,
   #root {
     min-height: 100%;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--ct-bg);
+    color: var(--ct-text-primary);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ct-accent);
+    outline-offset: 2px;
+  }
+
+  .react-flow__controls {
+    border: 1px solid var(--ct-border) !important;
+  }
+
+  .react-flow__controls-button {
+    background-color: var(--ct-card) !important;
+    border-bottom-color: var(--ct-border) !important;
+    color: var(--ct-text-primary) !important;
+    fill: var(--ct-text-primary) !important;
+  }
+
+  .react-flow__controls-button:hover {
+    background-color: var(--ct-elevated) !important;
   }
 
   ::-webkit-scrollbar {
@@ -15,15 +70,15 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #070b14;
+    background: var(--ct-bg);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #22304d;
+    background: var(--ct-border);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #33476e;
+    background: var(--ct-text-muted);
   }
 }

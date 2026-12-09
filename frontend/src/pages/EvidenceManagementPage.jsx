@@ -243,7 +243,7 @@ export function EvidenceManagementPage() {
       label: "Original Filename",
       render: (row) => (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-medium text-slate-100">{row.original_filename}</span>
+          <span className="font-medium text-forensic-ink">{row.original_filename}</span>
           {row.is_duplicate_hash && (
             <StatusBadge value="duplicate" label="Duplicate Hash" />
           )}
@@ -254,7 +254,7 @@ export function EvidenceManagementPage() {
       key: "file_type",
       label: "Format",
       render: (row) => (
-        <span className="rounded border border-forensic-border bg-forensic-bg px-2 py-0.5 font-mono text-xs uppercase text-teal-300">
+        <span className="rounded border border-forensic-border bg-forensic-bg px-2 py-0.5 font-mono text-xs uppercase text-forensic-teal">
           {row.file_type}
         </span>
       ),
@@ -263,7 +263,7 @@ export function EvidenceManagementPage() {
       key: "file_size",
       label: "Size",
       render: (row) => (
-        <span className="font-mono text-xs text-slate-300">
+        <span className="font-mono text-xs text-forensic-secondary">
           {formatBytes(row.file_size)}
         </span>
       ),
@@ -273,7 +273,7 @@ export function EvidenceManagementPage() {
       label: "SHA-256 Digest",
       render: (row) => (
         <div className="flex items-center gap-1.5">
-          <code className="font-mono text-xs text-slate-300" title={row.sha256_hash}>
+          <code className="font-mono text-xs text-forensic-secondary" title={row.sha256_hash}>
             {row.sha256_hash.slice(0, 16)}…{row.sha256_hash.slice(-8)}
           </code>
           <button
@@ -284,7 +284,7 @@ export function EvidenceManagementPage() {
             }}
             title="Copy full SHA-256"
             aria-label={`Copy SHA-256 for ${row.original_filename}`}
-            className="rounded p-1 text-slate-400 hover:bg-forensic-elevated hover:text-teal-300"
+            className="rounded p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-teal"
           >
             <Copy className="h-3.5 w-3.5" />
           </button>
@@ -300,7 +300,7 @@ export function EvidenceManagementPage() {
       key: "uploaded_at",
       label: "Uploaded (UTC)",
       render: (row) => (
-        <span className="font-mono text-xs text-slate-400">
+        <span className="font-mono text-xs text-forensic-muted">
           {formatUtcTimestamp(row.uploaded_at)}
         </span>
       ),
@@ -316,7 +316,7 @@ export function EvidenceManagementPage() {
               e.stopPropagation();
               handleInspectEvidence(row);
             }}
-            className="inline-flex items-center gap-1 rounded-md border border-forensic-border bg-forensic-elevated px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-teal-500/40 hover:text-white"
+            className="inline-flex items-center gap-1 rounded-md border border-forensic-border bg-forensic-elevated px-2.5 py-1 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40 hover:text-forensic-accent"
           >
             <Eye className="h-3.5 w-3.5" />
             Metadata
@@ -327,7 +327,7 @@ export function EvidenceManagementPage() {
               e.stopPropagation();
               handleVerifyIntegrity(row);
             }}
-            className="inline-flex items-center gap-1 rounded-md border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-xs font-medium text-teal-300 hover:bg-teal-500/20"
+            className="inline-flex items-center gap-1 rounded-md border border-forensic-teal/35 bg-forensic-teal/10 px-2.5 py-1 text-xs font-medium text-forensic-teal hover:bg-forensic-teal/20"
           >
             <ShieldCheck className="h-3.5 w-3.5" />
             Verify
@@ -352,7 +352,7 @@ export function EvidenceManagementPage() {
               <button
                 type="button"
                 onClick={loadEvidence}
-                className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-forensic-elevated"
+                className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-forensic-ink hover:bg-forensic-elevated"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Refresh Inventory
@@ -361,7 +361,7 @@ export function EvidenceManagementPage() {
                 type="button"
                 disabled={analyzing || evidenceItems.length === 0}
                 onClick={handleAnalyzeAll}
-                className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-teal-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg bg-forensic-accent px-4 py-2 text-xs font-semibold text-forensic-bg transition-colors hover:bg-status-high disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Play className="h-3.5 w-3.5" />
                 {analyzing ? "Analyzing..." : "Analyze Evidence"}
@@ -374,18 +374,18 @@ export function EvidenceManagementPage() {
       <div className="mb-6 rounded-xl border border-forensic-border bg-forensic-card p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-forensic-muted">
               Target Investigation Case
             </p>
             {activeCase ? (
-              <p className="mt-1 text-sm text-slate-100">
-                <span className="font-mono font-semibold text-teal-300">
+              <p className="mt-1 text-sm text-forensic-ink">
+                <span className="font-mono font-semibold text-forensic-teal">
                   {activeCase.case_number}
                 </span>{" "}
                 — {activeCase.title}
               </p>
             ) : (
-              <p className="mt-1 text-xs text-amber-300">
+              <p className="mt-1 text-xs text-status-medium">
                 Select an existing case or create one to ingest evidence files.
               </p>
             )}
@@ -403,7 +403,7 @@ export function EvidenceManagementPage() {
                 setSelectedEvidence(null);
                 setIntegrityReport(null);
               }}
-              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
             >
               <option value="">-- Select Case --</option>
               {cases.map((c) => (
@@ -415,7 +415,7 @@ export function EvidenceManagementPage() {
 
             <Link
               to="/investigations/new"
-              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-slate-200 hover:text-white"
+              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40"
             >
               + New Case
             </Link>
@@ -437,7 +437,7 @@ export function EvidenceManagementPage() {
       {batchResults && (
         <div className="mt-6 rounded-xl border border-forensic-border bg-forensic-card p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-slate-100">
+            <h2 className="font-display text-sm font-semibold text-forensic-ink">
               Latest Upload Batch Results
             </h2>
             <div className="flex items-center gap-2 text-xs">
@@ -460,31 +460,31 @@ export function EvidenceManagementPage() {
                 key={`${item.filename}-${idx}`}
                 className={`flex flex-col justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-xs sm:flex-row sm:items-center ${
                   item.status === "uploaded"
-                    ? "border-emerald-500/30 bg-emerald-950/20"
-                    : "border-rose-500/30 bg-rose-950/20"
+                    ? "border-status-success/35 bg-status-success/10"
+                    : "border-status-critical/35 bg-status-critical/10"
                 }`}
               >
                 <div className="flex items-start gap-2.5">
                   {item.status === "uploaded" ? (
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-status-success" />
                   ) : (
-                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-status-critical" />
                   )}
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium text-slate-100">{item.filename}</span>
+                      <span className="font-medium text-forensic-ink">{item.filename}</span>
                       {item.duplicate_detected && (
                         <StatusBadge value="duplicate" label="Duplicate SHA-256" />
                       )}
                       {item.error_code && (
-                        <span className="font-mono text-[11px] text-rose-300">
+                        <span className="font-mono text-[11px] text-status-critical">
                           [{item.error_code}]
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 text-slate-300">{item.message}</p>
+                    <p className="mt-0.5 text-forensic-secondary">{item.message}</p>
                     {item.evidence?.sha256_hash && (
-                      <p className="mt-1 font-mono text-[11px] text-slate-400">
+                      <p className="mt-1 font-mono text-[11px] text-forensic-muted">
                         SHA-256: {item.evidence.sha256_hash}
                       </p>
                     )}
@@ -498,13 +498,13 @@ export function EvidenceManagementPage() {
       )}
 
       {selectedEvidence && (
-        <div className="mt-6 rounded-xl border border-teal-500/30 bg-forensic-card p-5">
+        <div className="mt-6 rounded-xl border border-forensic-accent/35 bg-forensic-card p-5">
           <div className="mb-4 flex items-start justify-between gap-3 border-b border-forensic-border pb-3">
             <div>
-              <h2 className="text-sm font-semibold text-slate-100">
-                Evidence Provenance & Integrity Inspector
+              <h2 className="font-display text-sm font-semibold text-forensic-ink">
+                Evidence Provenance &amp; Integrity Inspector
               </h2>
-              <p className="mt-0.5 font-mono text-xs text-teal-300">
+              <p className="mt-0.5 font-mono text-xs text-forensic-teal">
                 {selectedEvidence.original_filename}
               </p>
             </div>
@@ -513,7 +513,7 @@ export function EvidenceManagementPage() {
                 type="button"
                 disabled={checkingIntegrity}
                 onClick={() => handleVerifyIntegrity(selectedEvidence)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-teal-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-teal-400 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-forensic-accent px-3 py-1.5 text-xs font-semibold text-forensic-bg hover:bg-status-high disabled:opacity-60"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 {checkingIntegrity ? "Recalculating..." : "Recheck Integrity"}
@@ -525,7 +525,7 @@ export function EvidenceManagementPage() {
                   setIntegrityReport(null);
                 }}
                 aria-label="Close evidence inspector"
-                className="rounded-md p-1 text-slate-400 hover:bg-forensic-elevated hover:text-slate-200"
+                className="rounded-md p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-ink"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -534,61 +534,61 @@ export function EvidenceManagementPage() {
 
           <dl className="grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-3">
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <dt className="text-slate-400">Evidence ID</dt>
-              <dd className="mt-1 break-all font-mono text-slate-200">{selectedEvidence.id}</dd>
+              <dt className="text-forensic-muted">Evidence ID</dt>
+              <dd className="mt-1 break-all font-mono text-forensic-ink">{selectedEvidence.id}</dd>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <dt className="text-slate-400">Case ID</dt>
-              <dd className="mt-1 break-all font-mono text-slate-200">{selectedEvidence.case_id}</dd>
+              <dt className="text-forensic-muted">Case ID</dt>
+              <dd className="mt-1 break-all font-mono text-forensic-ink">{selectedEvidence.case_id}</dd>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <dt className="text-slate-400">Internal Storage Path</dt>
-              <dd className="mt-1 break-all font-mono text-slate-200">
+              <dt className="text-forensic-muted">Internal Storage Path</dt>
+              <dd className="mt-1 break-all font-mono text-forensic-ink">
                 {selectedEvidence.storage_path}
               </dd>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <dt className="text-slate-400">File Type & Size</dt>
-              <dd className="mt-1 font-mono text-slate-200">
+              <dt className="text-forensic-muted">File Type &amp; Size</dt>
+              <dd className="mt-1 font-mono text-forensic-ink">
                 {selectedEvidence.file_type.toUpperCase()} • {formatBytes(selectedEvidence.file_size)} ({selectedEvidence.file_size} bytes)
               </dd>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <dt className="text-slate-400">Uploaded (UTC)</dt>
-              <dd className="mt-1 font-mono text-slate-200">
+              <dt className="text-forensic-muted">Uploaded (UTC)</dt>
+              <dd className="mt-1 font-mono text-forensic-ink">
                 {formatUtcTimestamp(selectedEvidence.uploaded_at)}
               </dd>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <dt className="text-slate-400">Processing Status</dt>
+              <dt className="text-forensic-muted">Processing Status</dt>
               <dd className="mt-1">
                 <StatusBadge value={selectedEvidence.processing_status} />
               </dd>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3 sm:col-span-2 lg:col-span-3">
               <div className="flex items-center justify-between">
-                <dt className="text-slate-400">Recorded SHA-256 Digest</dt>
+                <dt className="text-forensic-muted">Recorded SHA-256 Digest</dt>
                 <button
                   type="button"
                   onClick={() => copyHash(selectedEvidence.sha256_hash)}
-                  className="inline-flex items-center gap-1 text-[11px] text-teal-400 hover:text-teal-300"
+                  className="inline-flex items-center gap-1 text-[11px] text-forensic-accent hover:text-status-high"
                 >
                   <Copy className="h-3 w-3" />
                   Copy
                 </button>
               </div>
-              <dd className="mt-1 break-all font-mono text-teal-300">
+              <dd className="mt-1 break-all font-mono text-forensic-teal">
                 {selectedEvidence.sha256_hash}
               </dd>
             </div>
           </dl>
 
           {selectedEvidence.is_duplicate_hash && (
-            <div className="mt-3 flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-950/20 p-3 text-xs text-amber-200">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+            <div className="mt-3 flex items-start gap-2.5 rounded-lg border border-status-medium/35 bg-status-medium/10 p-3 text-xs text-status-medium">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
                 <p className="font-semibold">Duplicate SHA-256 Detected Within Case</p>
-                <p className="mt-0.5 text-amber-200/80">
+                <p className="mt-0.5 opacity-85">
                   Matching evidence record IDs:{" "}
                   <span className="font-mono">
                     {selectedEvidence.duplicate_of_ids?.join(", ") || "Multiple records"}
@@ -602,17 +602,17 @@ export function EvidenceManagementPage() {
             <div
               className={`mt-4 rounded-lg border p-4 text-xs ${
                 integrityReport.integrity_status === "verified"
-                  ? "border-emerald-500/40 bg-emerald-950/20"
-                  : "border-rose-500/40 bg-rose-950/20"
+                  ? "border-status-success/40 bg-status-success/10"
+                  : "border-status-critical/40 bg-status-critical/10"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-slate-100">
+                <span className="font-semibold text-forensic-ink">
                   Live Disk Integrity Verification
                 </span>
                 <StatusBadge value={integrityReport.integrity_status} />
               </div>
-              <div className="mt-2 space-y-1 font-mono text-[11px] text-slate-300">
+              <div className="mt-2 space-y-1 font-mono text-[11px] text-forensic-secondary">
                 <p>Recorded SHA-256: {integrityReport.recorded_sha256}</p>
                 <p>Computed SHA-256: {integrityReport.computed_sha256 || "N/A (file missing)"}</p>
                 <p>
@@ -627,7 +627,7 @@ export function EvidenceManagementPage() {
       {activeCase && (
         <section className="mt-8">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200">
+            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-forensic-ink">
               Case Evidence Inventory ({evidenceItems.length})
             </h2>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -638,8 +638,8 @@ export function EvidenceManagementPage() {
                   onClick={() => setFileTypeFilter(filter.value)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                     fileTypeFilter === filter.value
-                      ? "border-teal-500/40 bg-teal-500/15 text-teal-300"
-                      : "border-forensic-border bg-forensic-card text-slate-300 hover:bg-forensic-elevated"
+                      ? "border-forensic-accent/40 bg-forensic-accent/15 text-forensic-accent"
+                      : "border-forensic-border bg-forensic-card text-forensic-secondary hover:bg-forensic-elevated"
                   }`}
                 >
                   {filter.label}

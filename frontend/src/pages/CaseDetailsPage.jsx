@@ -83,7 +83,7 @@ export function CaseDetailsPage() {
           <div className="flex items-center gap-2.5">
             <Link
               to="/investigations"
-              className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-forensic-elevated"
+              className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-forensic-ink hover:bg-forensic-elevated"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               All Cases
@@ -101,8 +101,8 @@ export function CaseDetailsPage() {
                 }}
                 className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
                   isCurrentActive
-                    ? "border border-teal-500/40 bg-teal-500/15 text-teal-300"
-                    : "bg-teal-500 text-slate-950 hover:bg-teal-400"
+                    ? "border border-forensic-accent/40 bg-forensic-accent/15 text-forensic-accent"
+                    : "bg-forensic-accent text-forensic-bg hover:bg-status-high"
                 }`}
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -121,35 +121,35 @@ export function CaseDetailsPage() {
             <div className="flex flex-wrap items-center gap-3 border-b border-forensic-border pb-4">
               <StatusBadge value={caseRecord.status} />
               <StatusBadge value={caseRecord.priority} />
-              <span className="font-mono text-xs text-slate-400">
+              <span className="font-mono text-xs text-forensic-muted">
                 UUID: {caseRecord.id}
               </span>
             </div>
 
             <div className="mt-5 grid gap-6 md:grid-cols-3">
               <div className="md:col-span-2">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <h2 className="font-display text-xs font-semibold uppercase tracking-wider text-forensic-muted">
                   Investigation Scope
                 </h2>
-                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-200">
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-forensic-ink">
                   {caseRecord.description || "No investigation scope description provided."}
                 </p>
               </div>
 
               <div className="space-y-3 rounded-lg border border-forensic-border bg-forensic-surface p-4">
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <User className="h-3.5 w-3.5 text-teal-400" />
-                  <span className="text-slate-400">Lead:</span>
+                <div className="flex items-center gap-2 text-xs text-forensic-secondary">
+                  <User className="h-3.5 w-3.5 text-forensic-teal" />
+                  <span className="text-forensic-muted">Lead:</span>
                   <span>{caseRecord.lead_investigator || "Unassigned"}</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <Clock className="h-3.5 w-3.5 text-teal-400" />
-                  <span className="text-slate-400">Created:</span>
+                <div className="flex items-center gap-2 text-xs text-forensic-secondary">
+                  <Clock className="h-3.5 w-3.5 text-forensic-teal" />
+                  <span className="text-forensic-muted">Created:</span>
                   <span className="font-mono">{formatUtcTimestamp(caseRecord.created_at)}</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <Clock className="h-3.5 w-3.5 text-blue-400" />
-                  <span className="text-slate-400">Updated:</span>
+                <div className="flex items-center gap-2 text-xs text-forensic-secondary">
+                  <Clock className="h-3.5 w-3.5 text-forensic-blue" />
+                  <span className="text-forensic-muted">Updated:</span>
                   <span className="font-mono">{formatUtcTimestamp(caseRecord.updated_at)}</span>
                 </div>
               </div>
@@ -157,7 +157,7 @@ export function CaseDetailsPage() {
           </div>
 
           <div>
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-300">
+            <h2 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-forensic-secondary">
               Case Analysis Modules
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -165,13 +165,13 @@ export function CaseDetailsPage() {
                 <Link
                   key={mod.name}
                   to={mod.route}
-                  className="rounded-xl border border-forensic-border bg-forensic-card p-4 transition-colors hover:border-slate-600"
+                  className="rounded-xl border border-forensic-border bg-forensic-card p-4 transition-colors hover:border-forensic-accent/50"
                 >
                   <div className="flex items-center justify-between">
-                    <p className="text-sm font-medium text-slate-100">{mod.name}</p>
+                    <p className="font-display text-sm font-medium text-forensic-ink">{mod.name}</p>
                     <StatusBadge value={mod.status} label={mod.label} />
                   </div>
-                  <p className="mt-2 text-xs text-slate-400">
+                  <p className="mt-2 text-xs text-forensic-secondary">
                     {mod.description}
                   </p>
                 </Link>

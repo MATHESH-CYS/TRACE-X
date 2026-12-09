@@ -10,7 +10,7 @@ export function AppLayout() {
   const { health, refreshHealth } = useHealthStatus();
 
   return (
-    <div className="flex min-h-screen bg-forensic-bg text-slate-100">
+    <div className="flex min-h-screen bg-forensic-bg text-forensic-ink">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="flex min-w-0 flex-1 flex-col">

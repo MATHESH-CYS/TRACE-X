@@ -182,7 +182,7 @@ export function EntityExplorerPage() {
       key: "normalized_value",
       label: "Normalized Value",
       render: (row) => (
-        <span className="break-all font-mono text-xs font-semibold text-teal-300">
+        <span className="break-all font-mono text-xs font-semibold text-forensic-teal">
           {row.normalized_value}
         </span>
       ),
@@ -191,7 +191,7 @@ export function EntityExplorerPage() {
       key: "original_value",
       label: "Observed Original",
       render: (row) => (
-        <span className="break-all font-mono text-xs text-slate-300">
+        <span className="break-all font-mono text-xs text-forensic-secondary">
           {row.original_value}
         </span>
       ),
@@ -200,7 +200,7 @@ export function EntityExplorerPage() {
       key: "occurrence_count",
       label: "Occurrences",
       render: (row) => (
-        <span className="inline-flex items-center rounded-md border border-forensic-border bg-forensic-bg px-2 py-0.5 font-mono text-xs text-slate-100">
+        <span className="inline-flex items-center rounded-md border border-forensic-border bg-forensic-bg px-2 py-0.5 font-mono text-xs text-forensic-ink">
           {row.occurrence_count}
         </span>
       ),
@@ -213,7 +213,7 @@ export function EntityExplorerPage() {
           {(row.source_filenames || []).map((name) => (
             <span
               key={name}
-              className="rounded border border-forensic-border bg-forensic-surface px-1.5 py-0.5 font-mono text-[11px] text-slate-300"
+              className="rounded border border-forensic-border bg-forensic-surface px-1.5 py-0.5 font-mono text-[11px] text-forensic-secondary"
             >
               {name}
             </span>
@@ -225,7 +225,7 @@ export function EntityExplorerPage() {
       key: "last_seen_at",
       label: "Last Seen (UTC)",
       render: (row) => (
-        <span className="font-mono text-xs text-slate-400">
+        <span className="font-mono text-xs text-forensic-muted">
           {formatUtcTimestamp(row.last_seen_at)}
         </span>
       ),
@@ -247,7 +247,7 @@ export function EntityExplorerPage() {
               <button
                 type="button"
                 onClick={loadRunsAndEntities}
-                className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-forensic-elevated"
+                className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-forensic-ink hover:bg-forensic-elevated"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Refresh
@@ -256,7 +256,7 @@ export function EntityExplorerPage() {
                 type="button"
                 disabled={analyzing}
                 onClick={handleAnalyzeEvidence}
-                className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-teal-400 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-forensic-accent px-4 py-2 text-xs font-semibold text-forensic-bg transition-colors hover:bg-status-high disabled:opacity-60"
               >
                 {analyzing ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -273,18 +273,18 @@ export function EntityExplorerPage() {
       <div className="mb-6 rounded-xl border border-forensic-border bg-forensic-card p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-forensic-muted">
               Target Investigation Case
             </p>
             {activeCase ? (
-              <p className="mt-1 text-sm text-slate-100">
-                <span className="font-mono font-semibold text-teal-300">
+              <p className="mt-1 text-sm text-forensic-ink">
+                <span className="font-mono font-semibold text-forensic-teal">
                   {activeCase.case_number}
                 </span>{" "}
                 — {activeCase.title}
               </p>
             ) : (
-              <p className="mt-1 text-xs text-amber-300">
+              <p className="mt-1 text-xs text-status-medium">
                 Select an investigation case to parse evidence and browse extracted entities.
               </p>
             )}
@@ -301,7 +301,7 @@ export function EntityExplorerPage() {
                 setSelectedEntity(null);
                 setSourceRecords(null);
               }}
-              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
             >
               <option value="">-- Select Case --</option>
               {cases.map((c) => (
@@ -313,7 +313,7 @@ export function EntityExplorerPage() {
 
             <Link
               to="/evidence"
-              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-slate-200 hover:text-white"
+              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40"
             >
               Manage Evidence →
             </Link>
@@ -322,8 +322,8 @@ export function EntityExplorerPage() {
       </div>
 
       {analyzing && (
-        <div className="mb-6 rounded-xl border border-teal-500/30 bg-forensic-card p-5">
-          <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-300">
+        <div className="mb-6 rounded-xl border border-forensic-accent/35 bg-forensic-card p-5">
+          <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forensic-accent">
             <Cpu className="h-4 w-4 animate-pulse" />
             Analysis Pipeline Running
           </div>
@@ -335,8 +335,8 @@ export function EntityExplorerPage() {
                   key={label}
                   className={`rounded-lg border px-3 py-2 text-xs ${
                     active
-                      ? "border-teal-500/40 bg-teal-500/10 text-teal-200"
-                      : "border-forensic-border bg-forensic-surface text-slate-500"
+                      ? "border-forensic-accent/40 bg-forensic-accent/10 text-forensic-accent"
+                      : "border-forensic-border bg-forensic-surface text-forensic-muted"
                   }`}
                 >
                   <span className="font-mono text-[10px]">0{idx + 1}</span>
@@ -352,51 +352,51 @@ export function EntityExplorerPage() {
         <div className="mb-6 rounded-xl border border-forensic-border bg-forensic-card p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-forensic-border pb-3">
             <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-teal-400" />
-              <h2 className="text-sm font-semibold text-slate-100">
+              <CheckCircle2 className="h-4 w-4 text-forensic-teal" />
+              <h2 className="font-display text-sm font-semibold text-forensic-ink">
                 Latest Analysis Run Summary
               </h2>
               <StatusBadge value={latestRun.status} />
             </div>
-            <span className="font-mono text-xs text-slate-400">
+            <span className="font-mono text-xs text-forensic-muted">
               Run ID: {latestRun.id.slice(0, 8)} • {formatUtcTimestamp(latestRun.completed_at || latestRun.started_at)}
             </span>
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <p className="text-[11px] text-slate-400">Processed Files</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-emerald-300">
+              <p className="text-[11px] text-forensic-muted">Processed Files</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-status-success">
                 {latestRun.processed_files}
               </p>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <p className="text-[11px] text-slate-400">Skipped Files</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-slate-300">
+              <p className="text-[11px] text-forensic-muted">Skipped Files</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-forensic-secondary">
                 {latestRun.skipped_files}
               </p>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <p className="text-[11px] text-slate-400">Failed Files</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-rose-300">
+              <p className="text-[11px] text-forensic-muted">Failed Files</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-status-critical">
                 {latestRun.failed_files}
               </p>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <p className="text-[11px] text-slate-400">Unified Records</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-slate-100">
+              <p className="text-[11px] text-forensic-muted">Unified Records</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-forensic-ink">
                 {latestRun.records_created}
               </p>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <p className="text-[11px] text-slate-400">Unique Entities</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-teal-300">
+              <p className="text-[11px] text-forensic-muted">Unique Entities</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-forensic-teal">
                 {latestRun.entities_extracted}
               </p>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <p className="text-[11px] text-slate-400">Occurrences</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-blue-300">
+              <p className="text-[11px] text-forensic-muted">Occurrences</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-forensic-blue">
                 {latestRun.occurrences_created}
               </p>
             </div>
@@ -409,15 +409,15 @@ export function EntityExplorerPage() {
                   key={fr.evidence_id}
                   className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-bg px-3 py-1.5 text-xs"
                 >
-                  <span className="font-mono text-slate-200">{fr.original_filename}</span>
+                  <span className="font-mono text-forensic-ink">{fr.original_filename}</span>
                   <StatusBadge value={fr.status} />
                   {fr.status === "processed" && (
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-forensic-muted">
                       {fr.records_created} rec / {fr.occurrences_created} occ
                     </span>
                   )}
                   {fr.error_message && (
-                    <span className="text-[11px] text-rose-300">{fr.error_message}</span>
+                    <span className="text-[11px] text-status-critical">{fr.error_message}</span>
                   )}
                 </div>
               ))}
@@ -437,8 +437,8 @@ export function EntityExplorerPage() {
                   onClick={() => setEntityTypeFilter(f.value)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                     entityTypeFilter === f.value
-                      ? "border-teal-500/40 bg-teal-500/15 text-teal-300"
-                      : "border-forensic-border bg-forensic-card text-slate-300 hover:bg-forensic-elevated"
+                      ? "border-forensic-accent/40 bg-forensic-accent/15 text-forensic-accent"
+                      : "border-forensic-border bg-forensic-card text-forensic-secondary hover:bg-forensic-elevated"
                   }`}
                 >
                   {f.label}
@@ -447,13 +447,13 @@ export function EntityExplorerPage() {
             </div>
 
             <div className="relative w-full lg:max-w-xs">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-forensic-muted" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search entity, filename, or context..."
-                className="w-full rounded-lg border border-forensic-border bg-forensic-card py-2 pl-9 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none"
+                className="w-full rounded-lg border border-forensic-border bg-forensic-card py-2 pl-9 pr-3 text-xs text-forensic-ink placeholder:text-forensic-muted focus:border-forensic-accent focus:outline-none"
               />
             </div>
           </div>
@@ -480,7 +480,7 @@ export function EntityExplorerPage() {
                       type="button"
                       disabled={analyzing}
                       onClick={handleAnalyzeEvidence}
-                      className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-teal-400"
+                      className="inline-flex items-center gap-2 rounded-lg bg-forensic-accent px-4 py-2 text-xs font-semibold text-forensic-bg hover:bg-status-high"
                     >
                       <Play className="h-3.5 w-3.5" />
                       Analyze Evidence Now
@@ -494,7 +494,7 @@ export function EntityExplorerPage() {
       )}
 
       {selectedEntity && (
-        <div className="mt-6 rounded-xl border border-teal-500/30 bg-forensic-card p-5">
+        <div className="mt-6 rounded-xl border border-forensic-accent/35 bg-forensic-card p-5">
           <div className="mb-4 flex items-start justify-between gap-3 border-b border-forensic-border pb-3">
             <div>
               <div className="flex items-center gap-2">
@@ -502,11 +502,11 @@ export function EntityExplorerPage() {
                   value={selectedEntity.entity_type.toLowerCase()}
                   label={selectedEntity.entity_type}
                 />
-                <span className="font-mono text-sm font-semibold text-teal-300">
+                <span className="font-mono text-sm font-semibold text-forensic-teal">
                   {selectedEntity.normalized_value}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-forensic-muted">
                 {selectedEntity.occurrence_count} occurrence(s) across{" "}
                 {selectedEntity.source_filenames?.join(", ")}
               </p>
@@ -518,7 +518,7 @@ export function EntityExplorerPage() {
                 setSourceRecords(null);
               }}
               aria-label="Close entity occurrences"
-              className="rounded-md p-1 text-slate-400 hover:bg-forensic-elevated hover:text-slate-200"
+              className="rounded-md p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -532,20 +532,20 @@ export function EntityExplorerPage() {
               >
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono font-semibold text-slate-100">
+                    <span className="font-mono font-semibold text-forensic-ink">
                       {occ.original_filename}
                     </span>
-                    <span className="rounded border border-teal-500/30 bg-teal-500/10 px-1.5 py-0.5 font-mono text-[11px] text-teal-300">
+                    <span className="rounded border border-forensic-teal/35 bg-forensic-teal/10 px-1.5 py-0.5 font-mono text-[11px] text-forensic-teal">
                       {occ.record_locator}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-forensic-muted">
                       Original: {occ.original_value}
                     </span>
                   </div>
-                  <p className="break-all font-mono text-[11px] text-slate-300">
+                  <p className="break-all font-mono text-[11px] text-forensic-secondary">
                     {occ.context}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-forensic-muted">
                     Method: {occ.extraction_method} • Observed:{" "}
                     {occ.observed_timestamp
                       ? formatUtcTimestamp(occ.observed_timestamp)
@@ -556,9 +556,9 @@ export function EntityExplorerPage() {
                 <button
                   type="button"
                   onClick={() => handleOpenSourceRecord(occ)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-teal-500/40 hover:text-white"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-1.5 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40 hover:text-forensic-accent"
                 >
-                  <FileCode2 className="h-3.5 w-3.5 text-teal-400" />
+                  <FileCode2 className="h-3.5 w-3.5 text-forensic-teal" />
                   View Source Record
                 </button>
               </div>
@@ -574,13 +574,13 @@ export function EntityExplorerPage() {
       )}
 
       {!recordsLoading && sourceRecords && (
-        <div className="mt-6 rounded-xl border border-blue-500/30 bg-forensic-card p-5">
+        <div className="mt-6 rounded-xl border border-forensic-blue/35 bg-forensic-card p-5">
           <div className="mb-3 flex items-center justify-between border-b border-forensic-border pb-3">
             <div>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="font-display text-sm font-semibold text-forensic-ink">
                 Source Unified Evidence Records — {sourceRecords.filename}
               </h3>
-              <p className="mt-0.5 font-mono text-xs text-blue-300">
+              <p className="mt-0.5 font-mono text-xs text-forensic-blue">
                 Navigated to locator: {sourceRecords.targetLocator}
               </p>
             </div>
@@ -588,7 +588,7 @@ export function EntityExplorerPage() {
               type="button"
               onClick={() => setSourceRecords(null)}
               aria-label="Close source record viewer"
-              className="rounded-md p-1 text-slate-400 hover:bg-forensic-elevated hover:text-slate-200"
+              className="rounded-md p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -602,29 +602,29 @@ export function EntityExplorerPage() {
                   key={rec.record_id}
                   className={`rounded-lg border p-3 text-xs ${
                     isMatch
-                      ? "border-teal-400 bg-teal-500/10"
+                      ? "border-forensic-teal bg-forensic-teal/10"
                       : "border-forensic-border bg-forensic-surface"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-semibold text-teal-300">
+                      <span className="font-mono font-semibold text-forensic-teal">
                         {rec.record_locator}
                       </span>
-                      <span className="rounded border border-forensic-border bg-forensic-bg px-1.5 py-0.5 font-mono text-[10px] uppercase text-slate-400">
+                      <span className="rounded border border-forensic-border bg-forensic-bg px-1.5 py-0.5 font-mono text-[10px] uppercase text-forensic-muted">
                         {rec.parser_type}
                       </span>
                       {isMatch && (
                         <StatusBadge value="active" label="Matched Source" />
                       )}
                     </div>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-forensic-muted">
                       {rec.observed_timestamp
                         ? formatUtcTimestamp(rec.observed_timestamp)
                         : "No timestamp"}
                     </span>
                   </div>
-                  <p className="mt-1.5 break-all font-mono text-slate-200">
+                  <p className="mt-1.5 break-all font-mono text-forensic-ink">
                     {rec.content}
                   </p>
                 </div>

@@ -19,7 +19,7 @@ export function DataTable({
                 <th
                   key={col.key}
                   scope="col"
-                  className={`px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400 ${
+                  className={`px-4 py-3 text-xs font-semibold uppercase tracking-wider text-forensic-secondary ${
                     col.headerClassName || ""
                   }`}
                 >
@@ -35,14 +35,14 @@ export function DataTable({
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
                 className={
                   onRowClick
-                    ? "cursor-pointer transition-colors hover:bg-forensic-elevated/60"
-                    : "transition-colors hover:bg-forensic-elevated/30"
+                    ? "cursor-pointer transition-colors hover:bg-forensic-elevated/70"
+                    : "transition-colors hover:bg-forensic-elevated/40"
                 }
               >
                 {columns.map((col) => (
                   <td
                     key={col.key}
-                    className={`px-4 py-3.5 align-middle text-slate-200 ${
+                    className={`px-4 py-3.5 align-middle text-forensic-ink ${
                       col.cellClassName || ""
                     }`}
                   >

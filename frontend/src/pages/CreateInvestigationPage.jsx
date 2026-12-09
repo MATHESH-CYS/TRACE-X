@@ -73,7 +73,7 @@ export function CreateInvestigationPage() {
         actions={
           <Link
             to="/investigations"
-            className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-forensic-elevated"
+            className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-forensic-ink hover:bg-forensic-elevated"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to List
@@ -86,14 +86,14 @@ export function CreateInvestigationPage() {
         className="max-w-3xl rounded-xl border border-forensic-border bg-forensic-card p-6"
       >
         {error && (
-          <div className="mb-5 rounded-lg border border-rose-500/40 bg-rose-950/30 px-4 py-3 text-sm text-rose-200">
+          <div className="mb-5 rounded-lg border border-status-critical/40 bg-status-critical/10 px-4 py-3 text-sm text-status-critical">
             {error}
           </div>
         )}
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-forensic-secondary">
               Investigation Title *
             </label>
             <input
@@ -103,12 +103,12 @@ export function CreateInvestigationPage() {
               value={form.title}
               onChange={handleChange}
               placeholder="e.g., Compromised Service Account Lateral Movement"
-              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 text-sm text-forensic-ink placeholder:text-forensic-muted focus:border-forensic-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-forensic-secondary">
               Case Number (optional)
             </label>
             <input
@@ -117,12 +117,12 @@ export function CreateInvestigationPage() {
               value={form.case_number}
               onChange={handleChange}
               placeholder="Auto-generated (CT-YYYY-XXXXXX)"
-              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 font-mono text-sm text-slate-100 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 font-mono text-sm text-forensic-ink placeholder:text-forensic-muted focus:border-forensic-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-forensic-secondary">
               Lead Investigator
             </label>
             <input
@@ -131,19 +131,19 @@ export function CreateInvestigationPage() {
               value={form.lead_investigator}
               onChange={handleChange}
               placeholder="Analyst full name"
-              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 text-sm text-forensic-ink placeholder:text-forensic-muted focus:border-forensic-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-forensic-secondary">
               Status
             </label>
             <select
               name="status"
               value={form.status}
               onChange={handleChange}
-              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 text-sm text-slate-100 focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 text-sm text-forensic-ink focus:border-forensic-accent focus:outline-none"
             >
               <option value="open">Open</option>
               <option value="active">Active</option>
@@ -154,14 +154,14 @@ export function CreateInvestigationPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-forensic-secondary">
               Priority
             </label>
             <select
               name="priority"
               value={form.priority}
               onChange={handleChange}
-              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 text-sm text-slate-100 focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 text-sm text-forensic-ink focus:border-forensic-accent focus:outline-none"
             >
               <option value="low">Low</option>
               <option value="medium">Medium</option>
@@ -171,8 +171,8 @@ export function CreateInvestigationPage() {
           </div>
 
           <div className="sm:col-span-2">
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Case Description & Scope
+            <label className="mb-1.5 block text-xs font-medium text-forensic-secondary">
+              Case Description &amp; Scope
             </label>
             <textarea
               name="description"
@@ -180,7 +180,7 @@ export function CreateInvestigationPage() {
               value={form.description}
               onChange={handleChange}
               placeholder="Document incident background, scope, and initial hypotheses..."
-              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-3.5 py-2.5 text-sm text-forensic-ink placeholder:text-forensic-muted focus:border-forensic-accent focus:outline-none"
             />
           </div>
         </div>
@@ -188,14 +188,14 @@ export function CreateInvestigationPage() {
         <div className="mt-6 flex items-center justify-end gap-3 border-t border-forensic-border pt-5">
           <Link
             to="/investigations"
-            className="rounded-lg border border-forensic-border bg-forensic-elevated px-4 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700"
+            className="rounded-lg border border-forensic-border bg-forensic-elevated px-4 py-2 text-xs font-medium text-forensic-ink hover:bg-forensic-border"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-5 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-teal-400 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-forensic-accent px-5 py-2 text-xs font-semibold text-forensic-bg transition-colors hover:bg-status-high disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
             {submitting ? "Creating Case..." : "Create Investigation"}

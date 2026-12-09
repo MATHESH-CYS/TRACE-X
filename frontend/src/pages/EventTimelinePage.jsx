@@ -113,13 +113,13 @@ export function EventTimelinePage() {
       label: "Timestamp (UTC)",
       render: (row) => (
         <div>
-          <p className="font-mono text-xs font-semibold text-teal-300">
+          <p className="font-mono text-xs font-semibold text-forensic-teal">
             {row.normalized_timestamp
               ? formatUtcTimestamp(row.normalized_timestamp)
               : "Uncomparable"}
           </p>
           {row.original_timestamp && (
-            <p className="mt-0.5 font-mono text-[10px] text-slate-400">
+            <p className="mt-0.5 font-mono text-[10px] text-forensic-muted">
               Orig: {row.original_timestamp}
               {row.timezone_info ? ` (${row.timezone_info})` : ""}
             </p>
@@ -141,7 +141,7 @@ export function EventTimelinePage() {
       key: "event_type",
       label: "Event Type",
       render: (row) => (
-        <span className="rounded border border-forensic-border bg-forensic-surface px-2 py-0.5 font-mono text-xs text-sky-300">
+        <span className="rounded border border-forensic-border bg-forensic-surface px-2 py-0.5 font-mono text-xs text-forensic-blue">
           {row.event_type}
         </span>
       ),
@@ -151,8 +151,8 @@ export function EventTimelinePage() {
       label: "Source",
       render: (row) => (
         <div>
-          <p className="font-mono text-xs text-slate-100">{row.original_filename}</p>
-          <p className="font-mono text-[10px] text-teal-400">
+          <p className="font-mono text-xs text-forensic-ink">{row.original_filename}</p>
+          <p className="font-mono text-[10px] text-forensic-teal">
             {row.source_record_locator}
           </p>
         </div>
@@ -167,13 +167,13 @@ export function EventTimelinePage() {
             row.associated_entities.map((ent) => (
               <span
                 key={ent.entity_id}
-                className="rounded border border-forensic-border bg-forensic-bg px-1.5 py-0.5 font-mono text-[10px] text-slate-300"
+                className="rounded border border-forensic-border bg-forensic-bg px-1.5 py-0.5 font-mono text-[10px] text-forensic-secondary"
               >
                 {ent.entity_type}: {ent.normalized_value}
               </span>
             ))
           ) : (
-            <span className="text-xs text-slate-500">—</span>
+            <span className="text-xs text-forensic-muted">—</span>
           )}
         </div>
       ),
@@ -182,7 +182,7 @@ export function EventTimelinePage() {
       key: "description",
       label: "Event Details",
       render: (row) => (
-        <p className="max-w-md truncate font-mono text-xs text-slate-300">
+        <p className="max-w-md truncate font-mono text-xs text-forensic-secondary">
           {row.description}
         </p>
       ),
@@ -200,7 +200,7 @@ export function EventTimelinePage() {
             <button
               type="button"
               onClick={loadTimeline}
-              className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-forensic-elevated"
+              className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-forensic-ink hover:bg-forensic-elevated"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Refresh Timeline
@@ -212,18 +212,18 @@ export function EventTimelinePage() {
       <div className="mb-6 rounded-xl border border-forensic-border bg-forensic-card p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-forensic-muted">
               Target Investigation Case
             </p>
             {activeCase ? (
-              <p className="mt-1 text-sm text-slate-100">
-                <span className="font-mono font-semibold text-teal-300">
+              <p className="mt-1 text-sm text-forensic-ink">
+                <span className="font-mono font-semibold text-forensic-teal">
                   {activeCase.case_number}
                 </span>{" "}
                 — {activeCase.title}
               </p>
             ) : (
-              <p className="mt-1 text-xs text-amber-300">
+              <p className="mt-1 text-xs text-status-medium">
                 Select an investigation case to inspect timeline reconstruction.
               </p>
             )}
@@ -239,7 +239,7 @@ export function EventTimelinePage() {
                 setActiveCase(chosen || null);
                 setSelectedEvent(null);
               }}
-              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
             >
               <option value="">-- Select Case --</option>
               {cases.map((c) => (
@@ -251,7 +251,7 @@ export function EventTimelinePage() {
 
             <Link
               to="/findings"
-              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-slate-200 hover:text-white"
+              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40"
             >
               Suspicious Findings →
             </Link>
@@ -296,35 +296,35 @@ export function EventTimelinePage() {
         <>
           <div className="mb-4 grid gap-3 rounded-xl border border-forensic-border bg-forensic-card p-4 sm:grid-cols-2 lg:grid-cols-5">
             <div>
-              <label className="mb-1 block text-[11px] text-slate-400">
+              <label className="mb-1 block text-[11px] text-forensic-muted">
                 From (UTC/Local)
               </label>
               <input
                 type="datetime-local"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-2.5 py-1.5 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+                className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-2.5 py-1.5 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-[11px] text-slate-400">
+              <label className="mb-1 block text-[11px] text-forensic-muted">
                 To (UTC/Local)
               </label>
               <input
                 type="datetime-local"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-2.5 py-1.5 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+                className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-2.5 py-1.5 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-[11px] text-slate-400">
+              <label className="mb-1 block text-[11px] text-forensic-muted">
                 Event Type
               </label>
               <select
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value)}
-                className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-2.5 py-1.5 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+                className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-2.5 py-1.5 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
               >
                 {EVENT_TYPE_OPTIONS.map((opt) => (
                   <option key={opt.label} value={opt.value}>
@@ -334,13 +334,13 @@ export function EventTimelinePage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-[11px] text-slate-400">
+              <label className="mb-1 block text-[11px] text-forensic-muted">
                 Source File
               </label>
               <select
                 value={sourceFile}
                 onChange={(e) => setSourceFile(e.target.value)}
-                className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-2.5 py-1.5 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+                className="w-full rounded-lg border border-forensic-border bg-forensic-bg px-2.5 py-1.5 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
               >
                 <option value="">All Files</option>
                 {sourceFiles.map((fn) => (
@@ -356,9 +356,9 @@ export function EventTimelinePage() {
                 onClick={() =>
                   setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"))
                 }
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-1.5 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40"
               >
-                <ArrowUpDown className="h-3.5 w-3.5 text-teal-400" />
+                <ArrowUpDown className="h-3.5 w-3.5 text-forensic-teal" />
                 {sortOrder === "asc" ? "Oldest First" : "Newest First"}
               </button>
             </div>
@@ -381,9 +381,9 @@ export function EventTimelinePage() {
                     action={
                       <Link
                         to="/entities"
-                        className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-teal-400"
+                        className="inline-flex items-center gap-2 rounded-lg bg-forensic-accent px-4 py-2 text-xs font-semibold text-forensic-bg hover:bg-status-high"
                       >
-                        Go to Entity Explorer & Analyze
+                        Go to Entity Explorer &amp; Analyze
                       </Link>
                     }
                   />
@@ -394,17 +394,17 @@ export function EventTimelinePage() {
                 <div className="mt-8">
                   <div className="mb-3 flex items-center justify-between">
                     <div>
-                      <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-300">
+                      <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-status-medium">
                         Uncomparable / Flagged Events ({timelineData.uncomparable_items.length})
                       </h2>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-forensic-muted">
                         Excluded from chronological sorting because timezone is unknown, format is ambiguous, or timestamp is missing/invalid.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowUncomparable((prev) => !prev)}
-                      className="rounded-lg border border-forensic-border bg-forensic-card px-3 py-1.5 text-xs text-slate-300 hover:text-white"
+                      className="rounded-lg border border-forensic-border bg-forensic-card px-3 py-1.5 text-xs text-forensic-secondary hover:text-forensic-ink"
                     >
                       {showUncomparable ? "Hide" : "Show"}
                     </button>
@@ -425,11 +425,11 @@ export function EventTimelinePage() {
       )}
 
       {selectedEvent && (
-        <div className="mt-6 rounded-xl border border-teal-500/30 bg-forensic-card p-5">
+        <div className="mt-6 rounded-xl border border-forensic-accent/35 bg-forensic-card p-5">
           <div className="mb-3 flex items-start justify-between gap-3 border-b border-forensic-border pb-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-semibold text-sky-300">
+                <span className="font-mono text-xs font-semibold text-forensic-blue">
                   {selectedEvent.event_type}
                 </span>
                 <StatusBadge
@@ -437,7 +437,7 @@ export function EventTimelinePage() {
                   label={selectedEvent.timestamp_quality}
                 />
               </div>
-              <p className="mt-1 font-mono text-xs text-slate-400">
+              <p className="mt-1 font-mono text-xs text-forensic-muted">
                 {selectedEvent.original_filename} • {selectedEvent.source_record_locator}
               </p>
             </div>
@@ -445,35 +445,35 @@ export function EventTimelinePage() {
               type="button"
               onClick={() => setSelectedEvent(null)}
               aria-label="Close event details"
-              className="rounded-md p-1 text-slate-400 hover:bg-forensic-elevated hover:text-slate-200"
+              className="rounded-md p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-ink"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
           <dl className="grid gap-3 text-xs sm:grid-cols-3">
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <dt className="text-slate-400">Original Timestamp</dt>
-              <dd className="mt-1 font-mono text-slate-200">
+              <dt className="text-forensic-muted">Original Timestamp</dt>
+              <dd className="mt-1 font-mono text-forensic-ink">
                 {selectedEvent.original_timestamp || "None"}
               </dd>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <dt className="text-slate-400">Normalized UTC</dt>
-              <dd className="mt-1 font-mono text-teal-300">
+              <dt className="text-forensic-muted">Normalized UTC</dt>
+              <dd className="mt-1 font-mono text-forensic-teal">
                 {selectedEvent.normalized_timestamp
                   ? formatUtcTimestamp(selectedEvent.normalized_timestamp)
                   : "Not comparable"}
               </dd>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3">
-              <dt className="text-slate-400">Timezone Info</dt>
-              <dd className="mt-1 font-mono text-slate-200">
+              <dt className="text-forensic-muted">Timezone Info</dt>
+              <dd className="mt-1 font-mono text-forensic-ink">
                 {selectedEvent.timezone_info || "None"}
               </dd>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-3 sm:col-span-3">
-              <dt className="text-slate-400">Full Event Description</dt>
-              <dd className="mt-1 break-all font-mono text-slate-200">
+              <dt className="text-forensic-muted">Full Event Description</dt>
+              <dd className="mt-1 break-all font-mono text-forensic-ink">
                 {selectedEvent.description}
               </dd>
             </div>

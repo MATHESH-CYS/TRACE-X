@@ -49,7 +49,7 @@ export function DashboardPage() {
       key: "case_number",
       label: "Case ID",
       render: (row) => (
-        <span className="font-mono text-xs font-semibold text-teal-300">
+        <span className="font-mono text-xs font-semibold text-forensic-teal">
           {row.case_number}
         </span>
       ),
@@ -57,7 +57,7 @@ export function DashboardPage() {
     {
       key: "title",
       label: "Investigation",
-      render: (row) => <span className="font-medium text-slate-100">{row.title}</span>,
+      render: (row) => <span className="font-medium text-forensic-ink">{row.title}</span>,
     },
     {
       key: "status",
@@ -73,7 +73,7 @@ export function DashboardPage() {
       key: "created_at",
       label: "Created (UTC)",
       render: (row) => (
-        <span className="font-mono text-xs text-slate-400">
+        <span className="font-mono text-xs text-forensic-muted">
           {formatUtcTimestamp(row.created_at)}
         </span>
       ),
@@ -89,7 +89,7 @@ export function DashboardPage() {
         actions={
           <Link
             to="/investigations/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-teal-400"
+            className="inline-flex items-center gap-2 rounded-lg bg-forensic-accent px-4 py-2 text-xs font-semibold text-forensic-bg transition-colors hover:bg-status-high"
           >
             <Plus className="h-4 w-4" />
             New Investigation
@@ -135,14 +135,14 @@ export function DashboardPage() {
       <section className="mt-8">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Database className="h-4 w-4 text-teal-400" />
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200">
+            <Database className="h-4 w-4 text-forensic-teal" />
+            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-forensic-ink">
               Recent Investigations
             </h2>
           </div>
           <Link
             to="/investigations"
-            className="text-xs font-medium text-teal-400 hover:text-teal-300"
+            className="text-xs font-medium text-forensic-accent hover:text-status-high"
           >
             View all cases →
           </Link>
@@ -165,7 +165,7 @@ export function DashboardPage() {
                 action={
                   <Link
                     to="/investigations/new"
-                    className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-teal-400"
+                    className="inline-flex items-center gap-2 rounded-lg bg-forensic-accent px-4 py-2 text-xs font-semibold text-forensic-bg transition-colors hover:bg-status-high"
                   >
                     <Plus className="h-4 w-4" />
                     Create First Case

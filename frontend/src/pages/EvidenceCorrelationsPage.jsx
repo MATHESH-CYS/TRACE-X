@@ -213,11 +213,11 @@ export function EvidenceCorrelationsPage() {
       label: "Correlated Identifier",
       render: (row) => (
         <div>
-          <p className="break-all font-mono text-xs font-semibold text-teal-300">
+          <p className="break-all font-mono text-xs font-semibold text-forensic-teal">
             {row.normalized_value}
           </p>
           {row.original_values?.length > 1 && (
-            <p className="mt-0.5 font-mono text-[11px] text-slate-400">
+            <p className="mt-0.5 font-mono text-[11px] text-forensic-muted">
               Variants: {row.original_values.join(", ")}
             </p>
           )}
@@ -229,14 +229,14 @@ export function EvidenceCorrelationsPage() {
       label: "Source Files",
       render: (row) => (
         <div className="space-y-1">
-          <span className="inline-flex items-center rounded-md border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-teal-300">
+          <span className="inline-flex items-center rounded-md border border-forensic-teal/35 bg-forensic-teal/10 px-2 py-0.5 font-mono text-xs font-semibold text-forensic-teal">
             {row.source_file_count} files
           </span>
           <div className="flex flex-wrap gap-1">
             {(row.supporting_filenames || []).map((fn) => (
               <span
                 key={fn}
-                className="rounded border border-forensic-border bg-forensic-surface px-1.5 py-0.5 font-mono text-[10px] text-slate-300"
+                className="rounded border border-forensic-border bg-forensic-surface px-1.5 py-0.5 font-mono text-[10px] text-forensic-secondary"
               >
                 {fn}
               </span>
@@ -249,14 +249,14 @@ export function EvidenceCorrelationsPage() {
       key: "occurrence_count",
       label: "Occurrences",
       render: (row) => (
-        <span className="font-mono text-xs text-slate-200">{row.occurrence_count}</span>
+        <span className="font-mono text-xs text-forensic-ink">{row.occurrence_count}</span>
       ),
     },
     {
       key: "explanation",
       label: "Explainable Link",
       render: (row) => (
-        <p className="max-w-md text-xs leading-relaxed text-slate-300">
+        <p className="max-w-md text-xs leading-relaxed text-forensic-secondary">
           {row.explanation}
         </p>
       ),
@@ -268,7 +268,7 @@ export function EvidenceCorrelationsPage() {
       key: "original_filename",
       label: "Source File",
       render: (ref) => (
-        <span className="font-mono text-xs font-semibold text-slate-100">
+        <span className="font-mono text-xs font-semibold text-forensic-ink">
           {ref.original_filename}
         </span>
       ),
@@ -277,7 +277,7 @@ export function EvidenceCorrelationsPage() {
       key: "record_locator",
       label: "Record Locator",
       render: (ref) => (
-        <span className="rounded border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 font-mono text-[11px] text-teal-300">
+        <span className="rounded border border-forensic-teal/35 bg-forensic-teal/10 px-2 py-0.5 font-mono text-[11px] text-forensic-teal">
           {ref.record_locator}
         </span>
       ),
@@ -286,7 +286,7 @@ export function EvidenceCorrelationsPage() {
       key: "original_value",
       label: "Original Value",
       render: (ref) => (
-        <span className="break-all font-mono text-xs text-slate-200">
+        <span className="break-all font-mono text-xs text-forensic-ink">
           {ref.original_value}
         </span>
       ),
@@ -295,7 +295,7 @@ export function EvidenceCorrelationsPage() {
       key: "context",
       label: "Evidence Context",
       render: (ref) => (
-        <p className="max-w-md break-all font-mono text-[11px] text-slate-300">
+        <p className="max-w-md break-all font-mono text-[11px] text-forensic-secondary">
           {ref.context}
         </p>
       ),
@@ -304,7 +304,7 @@ export function EvidenceCorrelationsPage() {
       key: "observed_timestamp",
       label: "Observed (UTC)",
       render: (ref) => (
-        <span className="font-mono text-[11px] text-slate-400">
+        <span className="font-mono text-[11px] text-forensic-muted">
           {ref.observed_timestamp ? formatUtcTimestamp(ref.observed_timestamp) : "No timestamp"}
         </span>
       ),
@@ -319,9 +319,9 @@ export function EvidenceCorrelationsPage() {
             e.stopPropagation();
             handleOpenSourceRecord(ref);
           }}
-          className="inline-flex items-center gap-1.5 rounded-md border border-forensic-border bg-forensic-elevated px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-teal-500/40 hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-md border border-forensic-border bg-forensic-elevated px-2.5 py-1 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40 hover:text-forensic-accent"
         >
-          <FileCode2 className="h-3.5 w-3.5 text-teal-400" />
+          <FileCode2 className="h-3.5 w-3.5 text-forensic-teal" />
           Inspect Record
         </button>
       ),
@@ -343,7 +343,7 @@ export function EvidenceCorrelationsPage() {
               <button
                 type="button"
                 onClick={loadCorrelations}
-                className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-forensic-elevated"
+                className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-forensic-ink hover:bg-forensic-elevated"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Refresh
@@ -352,7 +352,7 @@ export function EvidenceCorrelationsPage() {
                 type="button"
                 disabled={analyzing}
                 onClick={handleRunAnalysis}
-                className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-teal-400 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-forensic-accent px-4 py-2 text-xs font-semibold text-forensic-bg transition-colors hover:bg-status-high disabled:opacity-60"
               >
                 <Play className="h-3.5 w-3.5" />
                 {analyzing ? "Correlating..." : "Re-run Analysis"}
@@ -365,18 +365,18 @@ export function EvidenceCorrelationsPage() {
       <div className="mb-6 rounded-xl border border-forensic-border bg-forensic-card p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-forensic-muted">
               Target Investigation Case
             </p>
             {activeCase ? (
-              <p className="mt-1 text-sm text-slate-100">
-                <span className="font-mono font-semibold text-teal-300">
+              <p className="mt-1 text-sm text-forensic-ink">
+                <span className="font-mono font-semibold text-forensic-teal">
                   {activeCase.case_number}
                 </span>{" "}
                 — {activeCase.title}
               </p>
             ) : (
-              <p className="mt-1 text-xs text-amber-300">
+              <p className="mt-1 text-xs text-status-medium">
                 Select an investigation case to inspect cross-source correlations.
               </p>
             )}
@@ -394,7 +394,7 @@ export function EvidenceCorrelationsPage() {
                 setRelatedInfo(null);
                 setSourceRecords(null);
               }}
-              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
             >
               <option value="">-- Select Case --</option>
               {cases.map((c) => (
@@ -406,7 +406,7 @@ export function EvidenceCorrelationsPage() {
 
             <Link
               to="/entities"
-              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-slate-200 hover:text-white"
+              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40"
             >
               Entity Explorer →
             </Link>
@@ -458,8 +458,8 @@ export function EvidenceCorrelationsPage() {
                   onClick={() => setEntityTypeFilter(f.value)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                     entityTypeFilter === f.value
-                      ? "border-teal-500/40 bg-teal-500/15 text-teal-300"
-                      : "border-forensic-border bg-forensic-card text-slate-300 hover:bg-forensic-elevated"
+                      ? "border-forensic-accent/40 bg-forensic-accent/15 text-forensic-accent"
+                      : "border-forensic-border bg-forensic-card text-forensic-secondary hover:bg-forensic-elevated"
                   }`}
                 >
                   {f.label}
@@ -469,13 +469,13 @@ export function EvidenceCorrelationsPage() {
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-500" />
+                <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-forensic-muted" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search value or explanation..."
-                  className="rounded-lg border border-forensic-border bg-forensic-card py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none"
+                  className="rounded-lg border border-forensic-border bg-forensic-card py-1.5 pl-8 pr-3 text-xs text-forensic-ink placeholder:text-forensic-muted focus:border-forensic-accent focus:outline-none"
                 />
               </div>
 
@@ -483,7 +483,7 @@ export function EvidenceCorrelationsPage() {
                 aria-label="Filter by source file"
                 value={sourceFileFilter}
                 onChange={(e) => setSourceFileFilter(e.target.value)}
-                className="rounded-lg border border-forensic-border bg-forensic-card px-2.5 py-1.5 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+                className="rounded-lg border border-forensic-border bg-forensic-card px-2.5 py-1.5 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
               >
                 <option value="">All Source Files</option>
                 {availableFiles.map((fn) => (
@@ -497,7 +497,7 @@ export function EvidenceCorrelationsPage() {
                 aria-label="Sort correlations"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="rounded-lg border border-forensic-border bg-forensic-card px-2.5 py-1.5 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+                className="rounded-lg border border-forensic-border bg-forensic-card px-2.5 py-1.5 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
               >
                 <option value="source_file_count">Sort: Source Files</option>
                 <option value="occurrence_count">Sort: Occurrences</option>
@@ -511,9 +511,9 @@ export function EvidenceCorrelationsPage() {
                   setSortOrder((prev) => (prev === "desc" ? "asc" : "desc"))
                 }
                 title="Toggle sort direction"
-                className="inline-flex items-center gap-1 rounded-lg border border-forensic-border bg-forensic-card px-2.5 py-1.5 text-xs text-slate-200 hover:bg-forensic-elevated"
+                className="inline-flex items-center gap-1 rounded-lg border border-forensic-border bg-forensic-card px-2.5 py-1.5 text-xs text-forensic-ink hover:bg-forensic-elevated"
               >
-                <ArrowUpDown className="h-3.5 w-3.5 text-teal-400" />
+                <ArrowUpDown className="h-3.5 w-3.5 text-forensic-teal" />
                 {sortOrder.toUpperCase()}
               </button>
             </div>
@@ -535,9 +535,9 @@ export function EvidenceCorrelationsPage() {
                   action={
                     <Link
                       to="/evidence"
-                      className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-teal-400"
+                      className="inline-flex items-center gap-2 rounded-lg bg-forensic-accent px-4 py-2 text-xs font-semibold text-forensic-bg hover:bg-status-high"
                     >
-                      Upload & Analyze Evidence
+                      Upload &amp; Analyze Evidence
                     </Link>
                   }
                 />
@@ -548,7 +548,7 @@ export function EvidenceCorrelationsPage() {
       )}
 
       {selectedCorrelation && (
-        <div className="mt-6 space-y-5 rounded-xl border border-teal-500/30 bg-forensic-card p-5">
+        <div className="mt-6 space-y-5 rounded-xl border border-forensic-accent/35 bg-forensic-card p-5">
           <div className="flex items-start justify-between gap-3 border-b border-forensic-border pb-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -556,14 +556,14 @@ export function EvidenceCorrelationsPage() {
                   value={selectedCorrelation.entity_type.toLowerCase()}
                   label={selectedCorrelation.entity_type}
                 />
-                <span className="font-mono text-sm font-semibold text-teal-300">
+                <span className="font-mono text-sm font-semibold text-forensic-teal">
                   {selectedCorrelation.normalized_value}
                 </span>
-                <span className="rounded border border-forensic-border bg-forensic-bg px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                <span className="rounded border border-forensic-border bg-forensic-bg px-2 py-0.5 font-mono text-[11px] text-forensic-secondary">
                   Rule: {selectedCorrelation.rule_id}
                 </span>
               </div>
-              <p className="mt-2 text-sm text-slate-200">
+              <p className="mt-2 text-sm text-forensic-ink">
                 {selectedCorrelation.explanation}
               </p>
             </div>
@@ -575,14 +575,14 @@ export function EvidenceCorrelationsPage() {
                 setSourceRecords(null);
               }}
               aria-label="Close correlation details"
-              className="rounded-md p-1 text-slate-400 hover:bg-forensic-elevated hover:text-slate-200"
+              className="rounded-md p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-ink"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           <div>
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-300">
+            <h3 className="mb-3 font-display text-xs font-semibold uppercase tracking-wider text-forensic-secondary">
               Supporting Evidence Records ({selectedCorrelation.source_record_references.length})
             </h3>
             <DataTable
@@ -598,10 +598,10 @@ export function EvidenceCorrelationsPage() {
 
           {!relatedLoading && relatedInfo && relatedInfo.related_entities?.length > 0 && (
             <div>
-              <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
+              <h3 className="mb-2 font-display text-xs font-semibold uppercase tracking-wider text-forensic-secondary">
                 Co-occurring Entities in Shared Files ({relatedInfo.related_entities.length})
               </h3>
-              <p className="mb-3 text-[11px] text-slate-400">
+              <p className="mb-3 text-[11px] text-forensic-muted">
                 Informational co-occurrence only: entities appear in the same evidence file(s) without inferring identity equivalence.
               </p>
               <div className="grid gap-2.5 sm:grid-cols-2">
@@ -616,15 +616,15 @@ export function EvidenceCorrelationsPage() {
                           value={rel.entity_type.toLowerCase()}
                           label={rel.entity_type}
                         />
-                        <span className="font-mono font-semibold text-slate-100">
+                        <span className="font-mono font-semibold text-forensic-ink">
                           {rel.normalized_value}
                         </span>
                       </div>
-                      <span className="font-mono text-[11px] text-teal-300">
+                      <span className="font-mono text-[11px] text-forensic-teal">
                         {rel.shared_filenames.length} shared file(s)
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[11px] text-slate-400">{rel.explanation}</p>
+                    <p className="mt-1.5 text-[11px] text-forensic-muted">{rel.explanation}</p>
                   </div>
                 ))}
               </div>
@@ -640,13 +640,13 @@ export function EvidenceCorrelationsPage() {
       )}
 
       {!recordsLoading && sourceRecords && (
-        <div className="mt-6 rounded-xl border border-blue-500/30 bg-forensic-card p-5">
+        <div className="mt-6 rounded-xl border border-forensic-blue/35 bg-forensic-card p-5">
           <div className="mb-3 flex items-center justify-between border-b border-forensic-border pb-3">
             <div>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="font-display text-sm font-semibold text-forensic-ink">
                 Source Record Navigation — {sourceRecords.filename}
               </h3>
-              <p className="mt-0.5 font-mono text-xs text-blue-300">
+              <p className="mt-0.5 font-mono text-xs text-forensic-blue">
                 Highlighted locator: {sourceRecords.targetLocator}
               </p>
             </div>
@@ -654,7 +654,7 @@ export function EvidenceCorrelationsPage() {
               type="button"
               onClick={() => setSourceRecords(null)}
               aria-label="Close source record viewer"
-              className="rounded-md p-1 text-slate-400 hover:bg-forensic-elevated hover:text-slate-200"
+              className="rounded-md p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -668,24 +668,24 @@ export function EvidenceCorrelationsPage() {
                   key={rec.record_id}
                   className={`rounded-lg border p-3 text-xs ${
                     isMatch
-                      ? "border-teal-400 bg-teal-500/10"
+                      ? "border-forensic-teal bg-forensic-teal/10"
                       : "border-forensic-border bg-forensic-surface"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-semibold text-teal-300">
+                      <span className="font-mono font-semibold text-forensic-teal">
                         {rec.record_locator}
                       </span>
                       {isMatch && <StatusBadge value="active" label="Supporting Record" />}
                     </div>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-forensic-muted">
                       {rec.observed_timestamp
                         ? formatUtcTimestamp(rec.observed_timestamp)
                         : "No timestamp"}
                     </span>
                   </div>
-                  <p className="mt-1.5 break-all font-mono text-slate-200">{rec.content}</p>
+                  <p className="mt-1.5 break-all font-mono text-forensic-ink">{rec.content}</p>
                 </div>
               );
             })}

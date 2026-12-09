@@ -151,10 +151,10 @@ export function SuspiciousFindingsPage() {
       label: "Rule",
       render: (row) => (
         <div>
-          <span className="font-mono text-xs font-semibold text-teal-300">
+          <span className="font-mono text-xs font-semibold text-forensic-teal">
             {row.rule_id}
           </span>
-          <p className="text-xs text-slate-300">{row.rule_name}</p>
+          <p className="text-xs text-forensic-secondary">{row.rule_name}</p>
         </div>
       ),
     },
@@ -163,8 +163,8 @@ export function SuspiciousFindingsPage() {
       label: "Finding & Observation",
       render: (row) => (
         <div>
-          <p className="font-medium text-slate-100">{row.title}</p>
-          <p className="mt-0.5 max-w-md text-xs text-slate-400">
+          <p className="font-medium text-forensic-ink">{row.title}</p>
+          <p className="mt-0.5 max-w-md text-xs text-forensic-muted">
             {row.observation}
           </p>
         </div>
@@ -178,7 +178,7 @@ export function SuspiciousFindingsPage() {
           {(row.supporting_filenames || []).map((fn) => (
             <span
               key={fn}
-              className="rounded border border-forensic-border bg-forensic-surface px-1.5 py-0.5 font-mono text-[10px] text-slate-300"
+              className="rounded border border-forensic-border bg-forensic-surface px-1.5 py-0.5 font-mono text-[10px] text-forensic-secondary"
             >
               {fn}
             </span>
@@ -190,7 +190,7 @@ export function SuspiciousFindingsPage() {
       key: "risk_score",
       label: "Rule Points",
       render: (row) => (
-        <span className="font-mono text-xs font-semibold text-amber-300">
+        <span className="font-mono text-xs font-semibold text-forensic-accent">
           +{row.risk_score}
         </span>
       ),
@@ -207,7 +207,7 @@ export function SuspiciousFindingsPage() {
       key: "original_filename",
       label: "Source File",
       render: (r) => (
-        <span className="font-mono text-xs font-semibold text-slate-100">
+        <span className="font-mono text-xs font-semibold text-forensic-ink">
           {r.original_filename}
         </span>
       ),
@@ -216,7 +216,7 @@ export function SuspiciousFindingsPage() {
       key: "record_locator",
       label: "Locator",
       render: (r) => (
-        <span className="rounded border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 font-mono text-[11px] text-teal-300">
+        <span className="rounded border border-forensic-teal/35 bg-forensic-teal/10 px-2 py-0.5 font-mono text-[11px] text-forensic-teal">
           {r.record_locator}
         </span>
       ),
@@ -225,7 +225,7 @@ export function SuspiciousFindingsPage() {
       key: "original_timestamp",
       label: "Original Timestamp",
       render: (r) => (
-        <span className="font-mono text-[11px] text-slate-400">
+        <span className="font-mono text-[11px] text-forensic-muted">
           {r.original_timestamp || "No timestamp"}
         </span>
       ),
@@ -234,7 +234,7 @@ export function SuspiciousFindingsPage() {
       key: "context",
       label: "Evidence Context",
       render: (r) => (
-        <p className="max-w-md break-all font-mono text-[11px] text-slate-300">
+        <p className="max-w-md break-all font-mono text-[11px] text-forensic-secondary">
           {r.context}
         </p>
       ),
@@ -249,9 +249,9 @@ export function SuspiciousFindingsPage() {
             e.stopPropagation();
             handleInspectRecord(r);
           }}
-          className="inline-flex items-center gap-1.5 rounded-md border border-forensic-border bg-forensic-elevated px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-teal-500/40 hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-md border border-forensic-border bg-forensic-elevated px-2.5 py-1 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40 hover:text-forensic-accent"
         >
-          <FileCode2 className="h-3.5 w-3.5 text-teal-400" />
+          <FileCode2 className="h-3.5 w-3.5 text-forensic-teal" />
           Source Record
         </button>
       ),
@@ -275,7 +275,7 @@ export function SuspiciousFindingsPage() {
             <button
               type="button"
               onClick={loadFindings}
-              className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-forensic-elevated"
+              className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-forensic-ink hover:bg-forensic-elevated"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Refresh Findings
@@ -287,18 +287,18 @@ export function SuspiciousFindingsPage() {
       <div className="mb-6 rounded-xl border border-forensic-border bg-forensic-card p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-forensic-muted">
               Target Investigation Case
             </p>
             {activeCase ? (
-              <p className="mt-1 text-sm text-slate-100">
-                <span className="font-mono font-semibold text-teal-300">
+              <p className="mt-1 text-sm text-forensic-ink">
+                <span className="font-mono font-semibold text-forensic-teal">
                   {activeCase.case_number}
                 </span>{" "}
                 — {activeCase.title}
               </p>
             ) : (
-              <p className="mt-1 text-xs text-amber-300">
+              <p className="mt-1 text-xs text-status-medium">
                 Select an investigation case to review detection findings.
               </p>
             )}
@@ -315,7 +315,7 @@ export function SuspiciousFindingsPage() {
                 setSelectedFinding(null);
                 setSourceRecords(null);
               }}
-              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
             >
               <option value="">-- Select Case --</option>
               {cases.map((c) => (
@@ -327,7 +327,7 @@ export function SuspiciousFindingsPage() {
 
             <Link
               to="/timeline"
-              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-slate-200 hover:text-white"
+              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40"
             >
               Event Timeline →
             </Link>
@@ -371,14 +371,14 @@ export function SuspiciousFindingsPage() {
           {riskSummary && (
             <div className="mb-6 rounded-xl border border-forensic-border bg-forensic-card p-4">
               <div className="flex flex-col justify-between gap-2 border-b border-forensic-border pb-3 sm:flex-row sm:items-center">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+                <h2 className="font-display text-xs font-semibold uppercase tracking-wider text-forensic-ink">
                   Risk Score Breakdown (Anti-Double-Counting)
                 </h2>
-                <span className="font-mono text-xs text-teal-300">
+                <span className="font-mono text-xs text-forensic-teal">
                   Total: {riskSummary.total_score} / 100
                 </span>
               </div>
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-forensic-muted">
                 {riskSummary.scoring_methodology}
               </p>
               {riskSummary.contributions.length > 0 && (
@@ -388,15 +388,15 @@ export function SuspiciousFindingsPage() {
                       key={c.rule_id}
                       className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-surface px-3 py-1.5 text-xs"
                     >
-                      <span className="font-mono font-semibold text-teal-300">
+                      <span className="font-mono font-semibold text-forensic-teal">
                         {c.rule_id}
                       </span>
-                      <span className="text-slate-200">{c.rule_name}</span>
+                      <span className="text-forensic-ink">{c.rule_name}</span>
                       <StatusBadge value={c.severity.toLowerCase()} label={c.severity} />
-                      <span className="font-mono font-semibold text-amber-300">
+                      <span className="font-mono font-semibold text-forensic-accent">
                         +{c.points}
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-forensic-muted">
                         ({c.finding_count} finding{c.finding_count === 1 ? "" : "s"})
                       </span>
                     </div>
@@ -415,8 +415,8 @@ export function SuspiciousFindingsPage() {
                   onClick={() => setSeverityFilter(f.value)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                     severityFilter === f.value
-                      ? "border-teal-500/40 bg-teal-500/15 text-teal-300"
-                      : "border-forensic-border bg-forensic-card text-slate-300 hover:bg-forensic-elevated"
+                      ? "border-forensic-accent/40 bg-forensic-accent/15 text-forensic-accent"
+                      : "border-forensic-border bg-forensic-card text-forensic-secondary hover:bg-forensic-elevated"
                   }`}
                 >
                   {f.label}
@@ -429,7 +429,7 @@ export function SuspiciousFindingsPage() {
                 aria-label="Filter by rule"
                 value={ruleFilter}
                 onChange={(e) => setRuleFilter(e.target.value)}
-                className="rounded-lg border border-forensic-border bg-forensic-card px-2.5 py-1.5 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+                className="rounded-lg border border-forensic-border bg-forensic-card px-2.5 py-1.5 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
               >
                 <option value="">All Rules</option>
                 {(findingsData.rules_catalog || []).map((r) => (
@@ -440,13 +440,13 @@ export function SuspiciousFindingsPage() {
               </select>
 
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-500" />
+                <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-forensic-muted" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search findings..."
-                  className="rounded-lg border border-forensic-border bg-forensic-card py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none"
+                  className="rounded-lg border border-forensic-border bg-forensic-card py-1.5 pl-8 pr-3 text-xs text-forensic-ink placeholder:text-forensic-muted focus:border-forensic-accent focus:outline-none"
                 />
               </div>
             </div>
@@ -479,7 +479,7 @@ export function SuspiciousFindingsPage() {
       )}
 
       {!detailLoading && selectedFinding && (
-        <div className="mt-6 space-y-5 rounded-xl border border-teal-500/30 bg-forensic-card p-5">
+        <div className="mt-6 space-y-5 rounded-xl border border-forensic-accent/35 bg-forensic-card p-5">
           <div className="flex items-start justify-between gap-3 border-b border-forensic-border pb-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -487,14 +487,14 @@ export function SuspiciousFindingsPage() {
                   value={selectedFinding.severity.toLowerCase()}
                   label={selectedFinding.severity}
                 />
-                <span className="font-mono text-xs font-semibold text-teal-300">
+                <span className="font-mono text-xs font-semibold text-forensic-teal">
                   {selectedFinding.rule_id}
                 </span>
-                <span className="text-sm font-semibold text-slate-100">
+                <span className="font-display text-sm font-semibold text-forensic-ink">
                   {selectedFinding.title}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-forensic-secondary">
                 {selectedFinding.description}
               </p>
             </div>
@@ -505,7 +505,7 @@ export function SuspiciousFindingsPage() {
                 setSourceRecords(null);
               }}
               aria-label="Close finding details"
-              className="rounded-md p-1 text-slate-400 hover:bg-forensic-elevated hover:text-slate-200"
+              className="rounded-md p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -513,35 +513,35 @@ export function SuspiciousFindingsPage() {
 
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-4 text-xs">
-              <p className="font-semibold uppercase tracking-wider text-teal-300">
+              <p className="font-semibold uppercase tracking-wider text-forensic-teal">
                 Observation (Evidence Facts)
               </p>
-              <p className="mt-1.5 leading-relaxed text-slate-200">
+              <p className="mt-1.5 leading-relaxed text-forensic-ink">
                 {selectedFinding.observation}
               </p>
             </div>
             <div className="rounded-lg border border-forensic-border bg-forensic-surface p-4 text-xs">
-              <p className="font-semibold uppercase tracking-wider text-amber-300">
+              <p className="font-semibold uppercase tracking-wider text-forensic-accent">
                 Interpretation (Analyst Guidance)
               </p>
-              <p className="mt-1.5 leading-relaxed text-slate-200">
+              <p className="mt-1.5 leading-relaxed text-forensic-ink">
                 {selectedFinding.interpretation}
               </p>
             </div>
           </div>
 
           {selectedFinding.rule && (
-            <div className="rounded-lg border border-forensic-border bg-forensic-bg p-3.5 text-xs text-slate-300">
-              <span className="font-semibold text-slate-100">Rule Logic: </span>
+            <div className="rounded-lg border border-forensic-border bg-forensic-bg p-3.5 text-xs text-forensic-secondary">
+              <span className="font-semibold text-forensic-ink">Rule Logic: </span>
               {selectedFinding.rule.implementation_logic}{" "}
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-forensic-muted">
                 Params: {JSON.stringify(selectedFinding.rule.configurable_parameters)}
               </span>
             </div>
           )}
 
           <div>
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-300">
+            <h3 className="mb-3 font-display text-xs font-semibold uppercase tracking-wider text-forensic-secondary">
               Supporting Original Evidence References ({selectedFinding.supporting_record_references.length})
             </h3>
             <DataTable
@@ -560,13 +560,13 @@ export function SuspiciousFindingsPage() {
       )}
 
       {!recordsLoading && sourceRecords && (
-        <div className="mt-6 rounded-xl border border-blue-500/30 bg-forensic-card p-5">
+        <div className="mt-6 rounded-xl border border-forensic-blue/35 bg-forensic-card p-5">
           <div className="mb-3 flex items-center justify-between border-b border-forensic-border pb-3">
             <div>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="font-display text-sm font-semibold text-forensic-ink">
                 Source Record Inspection — {sourceRecords.filename}
               </h3>
-              <p className="mt-0.5 font-mono text-xs text-blue-300">
+              <p className="mt-0.5 font-mono text-xs text-forensic-blue">
                 Target locator: {sourceRecords.targetLocator}
               </p>
             </div>
@@ -574,7 +574,7 @@ export function SuspiciousFindingsPage() {
               type="button"
               onClick={() => setSourceRecords(null)}
               aria-label="Close source record viewer"
-              className="rounded-md p-1 text-slate-400 hover:bg-forensic-elevated hover:text-slate-200"
+              className="rounded-md p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -587,21 +587,21 @@ export function SuspiciousFindingsPage() {
                   key={rec.record_id}
                   className={`rounded-lg border p-3 text-xs ${
                     isMatch
-                      ? "border-teal-400 bg-teal-500/10"
+                      ? "border-forensic-teal bg-forensic-teal/10"
                       : "border-forensic-border bg-forensic-surface"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-semibold text-teal-300">
+                    <span className="font-mono font-semibold text-forensic-teal">
                       {rec.record_locator}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-forensic-muted">
                       {rec.observed_timestamp
                         ? formatUtcTimestamp(rec.observed_timestamp)
                         : "No timestamp"}
                     </span>
                   </div>
-                  <p className="mt-1 break-all font-mono text-slate-200">{rec.content}</p>
+                  <p className="mt-1 break-all font-mono text-forensic-ink">{rec.content}</p>
                 </div>
               );
             })}

@@ -28,12 +28,12 @@ import { caseService } from "../services/caseService";
 import { formatUtcTimestamp } from "../utils/formatters";
 
 const NODE_TYPE_META = {
-  EVIDENCE_FILE: { label: "Evidence File", color: "#14B8A6", bg: "#0F2928" },
-  EMAIL: { label: "Email", color: "#38BDF8", bg: "#0E2439" },
-  IP: { label: "IP Address", color: "#2DD4BF", bg: "#10282C" },
-  URL: { label: "URL", color: "#818CF8", bg: "#1B1E3D" },
-  PHONE: { label: "Phone", color: "#FBBF24", bg: "#2B2210" },
-  TRANSACTION_ID: { label: "Transaction ID", color: "#FB7185", bg: "#2D1520" },
+  EVIDENCE_FILE: { label: "Evidence File", color: "#F59E42", bg: "#2B2420" },
+  EMAIL: { label: "Email", color: "#7C9CFF", bg: "#1F243B" },
+  IP: { label: "IP Address", color: "#00D6C9", bg: "#163038" },
+  URL: { label: "URL", color: "#60A5FA", bg: "#1C2942" },
+  PHONE: { label: "Phone", color: "#FBBF24", bg: "#332B1D" },
+  TRANSACTION_ID: { label: "Transaction ID", color: "#EF4444", bg: "#351D25" },
 };
 
 const ALL_NODE_TYPES = Object.keys(NODE_TYPE_META);
@@ -137,9 +137,9 @@ export function RelationshipGraphPage() {
         },
         style: {
           background: meta.bg,
-          color: "#F8FAFC",
+          color: "#F4F4F7",
           border: isSelected
-            ? `2px solid #FFFFFF`
+            ? `2px solid #F4F4F7`
             : `1.5px solid ${meta.color}`,
           borderRadius: "10px",
           padding: "8px 10px",
@@ -174,21 +174,21 @@ export function RelationshipGraphPage() {
         animated: Boolean(active),
         markerEnd: {
           type: MarkerType.ArrowClosed,
-          color: active ? "#14B8A6" : "#475569",
+          color: active ? "#00D6C9" : "#747486",
         },
         style: {
-          stroke: isSelected ? "#F8FAFC" : active ? "#14B8A6" : "#475569",
+          stroke: isSelected ? "#F59E42" : active ? "#00D6C9" : "#747486",
           strokeWidth: active ? 2.2 : 1.2,
           opacity: dimmed ? 0.2 : 0.9,
         },
         labelStyle: {
-          fill: active ? "#E2E8F0" : "#94A3B8",
+          fill: active ? "#F4F4F7" : "#A2A2B3",
           fontSize: 9,
           fontFamily: "JetBrains Mono, ui-monospace, monospace",
         },
         labelBgStyle: {
-          fill: "#0D1424",
-          fillOpacity: 0.85,
+          fill: "#1D1D29",
+          fillOpacity: 0.9,
         },
         data: { rawEdge: edge },
       };
@@ -258,7 +258,7 @@ export function RelationshipGraphPage() {
             <button
               type="button"
               onClick={loadGraph}
-              className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-forensic-elevated"
+              className="inline-flex items-center gap-2 rounded-lg border border-forensic-border bg-forensic-card px-3.5 py-2 text-xs font-medium text-forensic-ink hover:bg-forensic-elevated"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Refresh Graph
@@ -270,18 +270,18 @@ export function RelationshipGraphPage() {
       <div className="mb-5 rounded-xl border border-forensic-border bg-forensic-card p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-forensic-muted">
               Target Investigation Case
             </p>
             {activeCase ? (
-              <p className="mt-1 text-sm text-slate-100">
-                <span className="font-mono font-semibold text-teal-300">
+              <p className="mt-1 text-sm text-forensic-ink">
+                <span className="font-mono font-semibold text-forensic-teal">
                   {activeCase.case_number}
                 </span>{" "}
                 — {activeCase.title}
               </p>
             ) : (
-              <p className="mt-1 text-xs text-amber-300">
+              <p className="mt-1 text-xs text-status-medium">
                 Select an investigation case to visualize its relationship graph.
               </p>
             )}
@@ -299,7 +299,7 @@ export function RelationshipGraphPage() {
                 setSelectedEdge(null);
                 setSourceRecords(null);
               }}
-              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+              className="rounded-lg border border-forensic-border bg-forensic-bg px-3 py-2 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
             >
               <option value="">-- Select Case --</option>
               {cases.map((c) => (
@@ -311,7 +311,7 @@ export function RelationshipGraphPage() {
 
             <Link
               to="/reports"
-              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-slate-200 hover:text-white"
+              className="rounded-lg border border-forensic-border bg-forensic-elevated px-3 py-2 text-xs font-medium text-forensic-ink hover:border-forensic-accent/40"
             >
               Investigation Report →
             </Link>
@@ -323,7 +323,7 @@ export function RelationshipGraphPage() {
         <div className="mb-4 space-y-3 rounded-xl border border-forensic-border bg-forensic-card p-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 inline-flex items-center gap-1 text-xs text-slate-400">
+              <span className="mr-1 inline-flex items-center gap-1 text-xs text-forensic-muted">
                 <Filter className="h-3.5 w-3.5" />
                 Node Types:
               </span>
@@ -337,8 +337,8 @@ export function RelationshipGraphPage() {
                     onClick={() => toggleNodeType(type)}
                     className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                       active
-                        ? "border-teal-400 bg-teal-500/15 text-teal-200"
-                        : "border-forensic-border bg-forensic-surface text-slate-300 hover:bg-forensic-elevated"
+                        ? "border-forensic-accent/60 bg-forensic-accent/15 text-forensic-accent"
+                        : "border-forensic-border bg-forensic-surface text-forensic-secondary hover:bg-forensic-elevated"
                     }`}
                   >
                     <span
@@ -353,7 +353,7 @@ export function RelationshipGraphPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedNodeTypes([])}
-                  className="ml-1 text-xs text-slate-400 hover:text-white"
+                  className="ml-1 text-xs text-forensic-muted hover:text-forensic-ink"
                 >
                   Clear
                 </button>
@@ -362,13 +362,13 @@ export function RelationshipGraphPage() {
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-500" />
+                <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-forensic-muted" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search node label or filename..."
-                  className="rounded-lg border border-forensic-border bg-forensic-bg py-1.5 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-teal-500 focus:outline-none"
+                  className="rounded-lg border border-forensic-border bg-forensic-bg py-1.5 pl-8 pr-3 text-xs text-forensic-ink placeholder:text-forensic-muted focus:border-forensic-accent focus:outline-none"
                 />
               </div>
 
@@ -376,7 +376,7 @@ export function RelationshipGraphPage() {
                 aria-label="Graph max nodes limit"
                 value={maxNodes}
                 onChange={(e) => setMaxNodes(Number(e.target.value))}
-                className="rounded-lg border border-forensic-border bg-forensic-bg px-2.5 py-1.5 text-xs text-slate-100 focus:border-teal-500 focus:outline-none"
+                className="rounded-lg border border-forensic-border bg-forensic-bg px-2.5 py-1.5 text-xs text-forensic-ink focus:border-forensic-accent focus:outline-none"
               >
                 <option value={50}>Limit: 50 nodes</option>
                 <option value={150}>Limit: 150 nodes</option>
@@ -386,7 +386,7 @@ export function RelationshipGraphPage() {
           </div>
 
           {graphData?.truncated && (
-            <p className="text-xs text-amber-300">
+            <p className="text-xs text-status-medium">
               Displaying top {graphData.nodes.length} of {graphData.total_available_nodes} nodes (large graph limit applied). Use filters or increase the node limit to inspect subsets.
             </p>
           )}
@@ -408,7 +408,7 @@ export function RelationshipGraphPage() {
           action={
             <Link
               to="/entities"
-              className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-teal-400"
+              className="inline-flex items-center gap-2 rounded-lg bg-forensic-accent px-4 py-2 text-xs font-semibold text-forensic-bg hover:bg-status-high"
             >
               Analyze Evidence
             </Link>
@@ -438,22 +438,22 @@ export function RelationshipGraphPage() {
                 setSelectedEdge(null);
               }}
             >
-              <Background color="#1E293B" gap={18} />
+              <Background color="#282835" gap={18} />
               <Controls />
               <MiniMap
                 nodeColor={(n) => {
                   const type = n.data?.rawNode?.node_type;
-                  return NODE_TYPE_META[type]?.color || "#14B8A6";
+                  return NODE_TYPE_META[type]?.color || "#F59E42";
                 }}
-                maskColor="rgba(7, 11, 20, 0.75)"
-                style={{ backgroundColor: "#0D1424" }}
+                maskColor="rgba(23, 23, 32, 0.78)"
+                style={{ backgroundColor: "#1D1D29" }}
               />
             </ReactFlow>
           </div>
 
           <div className="flex h-[540px] flex-col rounded-xl border border-forensic-border bg-forensic-card p-4">
             <div className="mb-3 flex items-center justify-between border-b border-forensic-border pb-2.5">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+              <h2 className="font-display text-xs font-semibold uppercase tracking-wider text-forensic-ink">
                 {activeInspection ? "Selection Inspector" : "Graph Overview"}
               </h2>
               {activeInspection && (
@@ -464,7 +464,7 @@ export function RelationshipGraphPage() {
                     setSelectedEdge(null);
                   }}
                   aria-label="Clear graph selection"
-                  className="rounded p-1 text-slate-400 hover:bg-forensic-elevated hover:text-white"
+                  className="rounded p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-ink"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -472,32 +472,32 @@ export function RelationshipGraphPage() {
             </div>
 
             {!activeInspection ? (
-              <div className="space-y-4 text-xs text-slate-300">
-                <p className="text-slate-400">
+              <div className="space-y-4 text-xs text-forensic-secondary">
+                <p className="text-forensic-muted">
                   Click any node or edge in the React Flow canvas to highlight connected nodes and inspect supporting evidence records.
                 </p>
                 <div>
-                  <p className="mb-1.5 font-semibold text-slate-200">
+                  <p className="mb-1.5 font-semibold text-forensic-ink">
                     Visible Nodes ({graphData.nodes.length})
                   </p>
                   <div className="space-y-1">
                     {Object.entries(graphData.node_type_counts || {}).map(([k, v]) => (
                       <div key={k} className="flex justify-between font-mono">
-                        <span className="text-slate-400">{k}</span>
-                        <span className="text-teal-300">{v}</span>
+                        <span className="text-forensic-muted">{k}</span>
+                        <span className="text-forensic-teal">{v}</span>
                       </div>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <p className="mb-1.5 font-semibold text-slate-200">
+                  <p className="mb-1.5 font-semibold text-forensic-ink">
                     Supported Edges ({graphData.edges.length})
                   </p>
                   <div className="space-y-1">
                     {Object.entries(graphData.edge_type_counts || {}).map(([k, v]) => (
                       <div key={k} className="flex justify-between font-mono">
-                        <span className="text-slate-400">{k}</span>
-                        <span className="text-sky-300">{v}</span>
+                        <span className="text-forensic-muted">{k}</span>
+                        <span className="text-forensic-blue">{v}</span>
                       </div>
                     ))}
                   </div>
@@ -510,10 +510,10 @@ export function RelationshipGraphPage() {
                     value={activeInspection.badge.toLowerCase()}
                     label={activeInspection.badge}
                   />
-                  <p className="mt-2 break-all font-mono text-sm font-semibold text-teal-300">
+                  <p className="mt-2 break-all font-mono text-sm font-semibold text-forensic-teal">
                     {activeInspection.title}
                   </p>
-                  <p className="mt-1 leading-relaxed text-slate-300">
+                  <p className="mt-1 leading-relaxed text-forensic-secondary">
                     {activeInspection.subtitle}
                   </p>
                 </div>
@@ -522,8 +522,8 @@ export function RelationshipGraphPage() {
                   <div className="rounded-lg border border-forensic-border bg-forensic-surface p-2.5">
                     {Object.entries(activeInspection.metadata).map(([k, v]) => (
                       <div key={k} className="flex justify-between gap-2 py-0.5 font-mono text-[11px]">
-                        <span className="text-slate-400">{k}:</span>
-                        <span className="truncate text-slate-200">
+                        <span className="text-forensic-muted">{k}:</span>
+                        <span className="truncate text-forensic-ink">
                           {Array.isArray(v) ? v.join(", ") : String(v)}
                         </span>
                       </div>
@@ -532,7 +532,7 @@ export function RelationshipGraphPage() {
                 )}
 
                 <div>
-                  <p className="mb-2 font-semibold uppercase tracking-wider text-slate-300">
+                  <p className="mb-2 font-semibold uppercase tracking-wider text-forensic-secondary">
                     Supporting Evidence ({activeInspection.refs.length})
                   </p>
                   <div className="space-y-2">
@@ -542,26 +542,26 @@ export function RelationshipGraphPage() {
                         className="rounded-lg border border-forensic-border bg-forensic-surface p-2.5"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono font-semibold text-slate-100">
+                          <span className="font-mono font-semibold text-forensic-ink">
                             {ref.original_filename}
                           </span>
                           {ref.record_locator && (
-                            <span className="rounded border border-teal-500/30 bg-teal-500/10 px-1.5 py-0.5 font-mono text-[10px] text-teal-300">
+                            <span className="rounded border border-forensic-teal/35 bg-forensic-teal/10 px-1.5 py-0.5 font-mono text-[10px] text-forensic-teal">
                               {ref.record_locator}
                             </span>
                           )}
                         </div>
                         {ref.context && (
-                          <p className="mt-1 break-all font-mono text-[11px] text-slate-400">
+                          <p className="mt-1 break-all font-mono text-[11px] text-forensic-muted">
                             {ref.context}
                           </p>
                         )}
                         <button
                           type="button"
                           onClick={() => handleInspectRecord(ref)}
-                          className="mt-2 inline-flex items-center gap-1 rounded border border-forensic-border bg-forensic-elevated px-2 py-1 text-[11px] text-slate-200 hover:border-teal-500/40 hover:text-white"
+                          className="mt-2 inline-flex items-center gap-1 rounded border border-forensic-border bg-forensic-elevated px-2 py-1 text-[11px] text-forensic-ink hover:border-forensic-accent/40 hover:text-forensic-accent"
                         >
-                          <FileCode2 className="h-3 w-3 text-teal-400" />
+                          <FileCode2 className="h-3 w-3 text-forensic-teal" />
                           Open Evidence Record
                         </button>
                       </div>
@@ -581,13 +581,13 @@ export function RelationshipGraphPage() {
       )}
 
       {!recordsLoading && sourceRecords && (
-        <div className="mt-6 rounded-xl border border-blue-500/30 bg-forensic-card p-5">
+        <div className="mt-6 rounded-xl border border-forensic-blue/35 bg-forensic-card p-5">
           <div className="mb-3 flex items-center justify-between border-b border-forensic-border pb-3">
             <div>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="font-display text-sm font-semibold text-forensic-ink">
                 Source Record Navigation — {sourceRecords.filename}
               </h3>
-              <p className="mt-0.5 font-mono text-xs text-blue-300">
+              <p className="mt-0.5 font-mono text-xs text-forensic-blue">
                 Locator: {sourceRecords.targetLocator}
               </p>
             </div>
@@ -595,7 +595,7 @@ export function RelationshipGraphPage() {
               type="button"
               onClick={() => setSourceRecords(null)}
               aria-label="Close source record viewer"
-              className="rounded-md p-1 text-slate-400 hover:bg-forensic-elevated hover:text-slate-200"
+              className="rounded-md p-1 text-forensic-muted hover:bg-forensic-elevated hover:text-forensic-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -608,21 +608,21 @@ export function RelationshipGraphPage() {
                   key={rec.record_id}
                   className={`rounded-lg border p-3 text-xs ${
                     isMatch
-                      ? "border-teal-400 bg-teal-500/10"
+                      ? "border-forensic-teal bg-forensic-teal/10"
                       : "border-forensic-border bg-forensic-surface"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-semibold text-teal-300">
+                    <span className="font-mono font-semibold text-forensic-teal">
                       {rec.record_locator}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-forensic-muted">
                       {rec.observed_timestamp
                         ? formatUtcTimestamp(rec.observed_timestamp)
                         : "No timestamp"}
                     </span>
                   </div>
-                  <p className="mt-1 break-all font-mono text-slate-200">{rec.content}</p>
+                  <p className="mt-1 break-all font-mono text-forensic-ink">{rec.content}</p>
                 </div>
               );
             })}

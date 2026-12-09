@@ -30,26 +30,26 @@ export function PlannedModulePage({
 
       {activeCase ? (
         <div className="mb-5 flex items-center justify-between rounded-xl border border-forensic-border bg-forensic-card px-4 py-3 text-xs">
-          <span className="text-slate-300">
+          <span className="text-forensic-secondary">
             Scoped to active case{" "}
-            <span className="font-mono font-semibold text-teal-300">
+            <span className="font-mono font-semibold text-forensic-teal">
               {activeCase.case_number}
             </span>{" "}
             — {activeCase.title}
           </span>
           <Link
             to={`/cases/${activeCase.id}`}
-            className="font-medium text-teal-400 hover:text-teal-300"
+            className="font-medium text-forensic-accent hover:text-status-high"
           >
             Inspect Case →
           </Link>
         </div>
       ) : (
-        <div className="mb-5 flex items-center justify-between rounded-xl border border-forensic-border bg-forensic-surface px-4 py-3 text-xs text-slate-400">
+        <div className="mb-5 flex items-center justify-between rounded-xl border border-forensic-border bg-forensic-surface px-4 py-3 text-xs text-forensic-muted">
           <span>No active case selected. Select or create an investigation to prepare context.</span>
           <Link
             to="/investigations"
-            className="font-medium text-teal-400 hover:text-teal-300"
+            className="font-medium text-forensic-accent hover:text-status-high"
           >
             Browse Cases →
           </Link>
